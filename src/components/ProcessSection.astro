@@ -1,0 +1,61 @@
+---
+import { PROCESS_STAGES } from '../data/lightingData';
+---
+
+<section
+  id="process"
+  aria-labelledby="process-heading"
+  class="surface-alabaster scroll-mt-20 border-t border-ink/14 bg-alabaster py-20 text-ink sm:py-28"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
+      <div class="lg:col-span-7">
+        <h2
+          id="process-heading"
+          class="font-display text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.08] font-normal tracking-[-0.02em] text-ink"
+        >
+          Как мы проектируем
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="max-w-[46ch] text-base leading-[1.6] text-ink-muted">
+          Четыре последовательных инженерных этапа: каждый закрывается проверяемым документом для архитекторов, строителей и сметчиков.
+        </p>
+      </div>
+    </div>
+
+    <ol class="divide-y divide-ink/14 border-t border-b border-ink/14">
+      {PROCESS_STAGES.map((stage) => (
+        <li class="grid grid-cols-1 gap-5 py-8 sm:py-11 lg:grid-cols-12 lg:gap-8">
+          <div class="flex items-baseline justify-between gap-4 lg:col-span-2 lg:flex-col lg:justify-start lg:gap-2">
+            <span class="font-mono-tech text-2xl font-medium text-brass-deep sm:text-3xl">
+              {stage.index}
+            </span>
+            <span class="font-mono-tech text-xs text-ink-muted">
+              {stage.duration}
+            </span>
+          </div>
+
+          <div class="lg:col-span-4">
+            <h3 class="font-display text-[clamp(1.4rem,2vw,1.85rem)] leading-[1.2] font-normal text-ink">
+              {stage.title}
+            </h3>
+            <p class="font-mono-tech mt-3 text-xs leading-relaxed text-brass-deep">
+              {stage.parameters}
+            </p>
+          </div>
+
+          <div class="flex flex-col justify-between gap-5 lg:col-span-6">
+            <p class="max-w-[62ch] text-base leading-[1.65] text-ink-muted">
+              {stage.description}
+            </p>
+            <div class="border-t border-ink/12 pt-3.5 text-sm text-ink">
+              <span class="font-medium text-ink">Выходной документ:</span>{' '}
+              <span class="text-ink-muted">{stage.deliverable}</span>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

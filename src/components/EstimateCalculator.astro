@@ -1,0 +1,378 @@
+---
+import { AUTOMATION_OPTIONS, OBJECT_TYPE_OPTIONS } from '../data/lightingData';
+---
+
+<section
+  id="calculator"
+  aria-labelledby="calculator-heading"
+  class="surface-alabaster scroll-mt-20 bg-alabaster py-20 text-ink sm:py-28"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
+      <div class="lg:col-span-7">
+        <h2
+          id="calculator-heading"
+          class="font-display text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.08] font-normal tracking-[-0.02em] text-ink"
+        >
+          Калькулятор сметы светопроекта
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="max-w-[46ch] text-base leading-[1.6] text-ink-muted">
+          Рассчитайте ориентировочный бюджет инженерного проектирования и сроки выпуска рабочей документации. Поставка светильников оценивается отдельно после утверждения спецификации.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="grid grid-cols-1 border border-ink/16 lg:grid-cols-12"
+      data-calculator-root
+    >
+      <!-- Left Interactive Parameters Column -->
+      <div class="divide-y divide-ink/14 bg-alabaster lg:col-span-7 lg:border-r lg:border-ink/16">
+        <!-- 1. Object Type -->
+        <fieldset class="p-5 sm:p-8">
+          <legend class="text-sm font-medium text-ink">
+            Тип объекта
+          </legend>
+          <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Тип объекта">
+            {OBJECT_TYPE_OPTIONS.map((option, idx) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={idx === 0 ? 'true' : 'false'}
+                data-calc-type={option.key}
+                data-rate={option.ratePerSqm}
+                data-groups={option.groupsPer100Sqm}
+                data-weeks={option.baseWeeks}
+                data-label={option.label}
+                class:list={[
+                  'flex min-h-[68px] cursor-pointer flex-col items-start justify-between border p-3.5 text-left transition-[background-color,border-color,color] duration-200',
+                  idx === 0
+                    ? 'border-ink bg-ink text-paper-text'
+                    : 'border-ink/20 bg-transparent text-ink hover:border-ink/50',
+                ]}
+              >
+                <span class="text-sm font-medium leading-snug">{option.label}</span>
+                <span
+                  data-calc-sub
+                  class:list={[
+                    'mt-1.5 text-xs leading-snug',
+                    idx === 0 ? 'text-paper-muted' : 'text-ink-muted',
+                  ]}
+                >
+                  {option.subtitle}
+                </span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- 2. Area Slider -->
+        <div class="p-5 sm:p-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <label for="calc-area-range" class="text-sm font-medium text-ink">
+              Проектируемая площадь
+            </label>
+            <output
+              for="calc-area-range"
+              id="calc-area-output"
+              class="font-mono-tech text-2xl font-medium text-ink sm:text-3xl"
+            >
+              320 м²
+            </output>
+          </div>
+
+          <div class="mt-4">
+            <input
+              id="calc-area-range"
+              type="range"
+              min="50"
+              max="1500"
+              step="10"
+              value="320"
+              aria-valuemin="50"
+              aria-valuemax="1500"
+              aria-valuenow="320"
+              class="lumen-range"
+              style="--range-progress: 18.62%"
+            />
+            <div class="font-mono-tech mt-1 flex justify-between text-xs text-ink-muted" aria-hidden="true">
+              <span>50 м²</span>
+              <span>500 м²</span>
+              <span>1 000 м²</span>
+              <span>1 500 м²</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Automation Level -->
+        <fieldset class="p-5 sm:p-8">
+          <legend class="text-sm font-medium text-ink">
+            Уровень автоматизации и диммирования
+          </legend>
+          <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="Уровень автоматизации">
+            {AUTOMATION_OPTIONS.map((option, idx) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={idx === 1 ? 'true' : 'false'}
+                data-calc-auto={option.key}
+                data-mult={option.multiplier}
+                data-extra-weeks={option.extraWeeks}
+                data-label={option.label}
+                class:list={[
+                  'flex min-h-[68px] cursor-pointer flex-col items-start justify-between border p-3.5 text-left transition-[background-color,border-color,color] duration-200',
+                  idx === 1
+                    ? 'border-ink bg-ink text-paper-text'
+                    : 'border-ink/20 bg-transparent text-ink hover:border-ink/50',
+                ]}
+              >
+                <span class="font-mono-tech text-sm font-medium">{option.label}</span>
+                <span
+                  data-calc-sub
+                  class:list={[
+                    'mt-1.5 text-xs leading-snug',
+                    idx === 1 ? 'text-paper-muted' : 'text-ink-muted',
+                  ]}
+                >
+                  {option.subtitle}
+                </span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Right Dark Specification Ledger -->
+      <div class="flex flex-col justify-between bg-graphite p-6 text-paper-text sm:p-8 lg:col-span-5 lg:p-10">
+        <div>
+          <p class="font-mono-tech text-xs text-brass">
+            Предварительная ведомость проектирования
+          </p>
+
+          <div class="mt-6 border-t border-paper-text/14 pt-6" aria-live="polite">
+            <p class="text-sm text-paper-muted">Ориентировочный бюджет проектирования</p>
+            <p
+              class="font-mono-tech mt-2 text-[clamp(1.7rem,2.8vw,2.45rem)] leading-tight font-medium text-paper-text"
+              data-calc-budget
+            >
+              1 040 000 – 1 200 000 ₽
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-paper-muted">
+              Включено: световая концепция, расчёт в DIALux evo, чертежи привязок, схемы щитов и полная спецификация оптики.
+            </p>
+          </div>
+
+          <dl class="mt-8 grid grid-cols-2 divide-x divide-paper-text/14 border-t border-b border-paper-text/14" aria-live="polite">
+            <div class="py-4 pr-4">
+              <dt class="text-xs text-paper-muted">Срок разработки</dt>
+              <dd class="font-mono-tech mt-1.5 text-lg font-medium text-brass sm:text-xl" data-calc-weeks>
+                5–6 недель
+              </dd>
+            </div>
+            <div class="py-4 pl-4">
+              <dt class="text-xs text-paper-muted">Расчётные группы</dt>
+              <dd class="font-mono-tech mt-1.5 text-lg font-medium text-paper-text sm:text-xl" data-calc-groups>
+                ~24–30 групп
+              </dd>
+            </div>
+          </dl>
+
+          <dl class="mt-6 space-y-2.5 text-sm">
+            <div class="flex items-baseline justify-between gap-4 border-b border-paper-text/10 pb-2.5">
+              <dt class="text-paper-muted">Типология</dt>
+              <dd class="text-right font-medium text-paper-text" data-calc-summary-type>
+                Ресторан / Ритейл
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-paper-text/10 pb-2.5">
+              <dt class="text-paper-muted">Площадь</dt>
+              <dd class="font-mono-tech text-right text-paper-text" data-calc-summary-area>
+                320 м²
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 pb-1">
+              <dt class="text-paper-muted">Автоматизация</dt>
+              <dd class="font-mono-tech text-right text-brass" data-calc-summary-auto>
+                DALI
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-paper-text/14">
+          <button
+            type="button"
+            id="calc-send-to-form"
+            class="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-3 bg-brass px-5 text-sm font-medium text-ink transition-[background-color,transform] duration-200 hover:bg-brass-hover active:translate-y-px"
+          >
+            <span>Перенести расчёт в заявку на аудит</span>
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M8 3v10M4 9l4 4 4-4" />
+            </svg>
+          </button>
+          <p class="mt-3 text-xs leading-relaxed text-paper-muted">
+            Параметры расчёта автоматически прикрепятся к форме аудита ниже — инженер уточнит стоимость по вашим планировкам.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const typeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-calc-type]'));
+  const autoButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-calc-auto]'));
+  const rangeInput = document.getElementById('calc-area-range') as HTMLInputElement | null;
+  const areaOutput = document.getElementById('calc-area-output');
+
+  const budgetEl = document.querySelector<HTMLElement>('[data-calc-budget]');
+  const weeksEl = document.querySelector<HTMLElement>('[data-calc-weeks]');
+  const groupsEl = document.querySelector<HTMLElement>('[data-calc-groups]');
+  const summaryTypeEl = document.querySelector<HTMLElement>('[data-calc-summary-type]');
+  const summaryAreaEl = document.querySelector<HTMLElement>('[data-calc-summary-area]');
+  const summaryAutoEl = document.querySelector<HTMLElement>('[data-calc-summary-auto]');
+  const sendBtn = document.getElementById('calc-send-to-form');
+
+  const state = {
+    typeKey: 'restaurant',
+    typeLabel: 'Ресторан / Ритейл',
+    ratePerSqm: 2900,
+    groupsPer100Sqm: 8.4,
+    baseWeeks: 3,
+    area: 320,
+    autoKey: 'dali',
+    autoLabel: 'DALI',
+    autoMultiplier: 1.24,
+    extraWeeks: 1,
+    budgetText: '',
+    weeksText: '',
+    groupsText: '',
+  };
+
+  const formatNumber = (num: number): string =>
+    num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+
+  const pluralizeWeeks = (maxWeeks: number): string => {
+    const mod10 = maxWeeks % 10;
+    const mod100 = maxWeeks % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'неделя';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'недели';
+    return 'недель';
+  };
+
+  const setRadioVisuals = (buttons: HTMLButtonElement[], selectedBtn: HTMLButtonElement) => {
+    buttons.forEach((btn) => {
+      const isSelected = btn === selectedBtn;
+      btn.setAttribute('aria-checked', String(isSelected));
+      const sub = btn.querySelector<HTMLElement>('[data-calc-sub]');
+
+      if (isSelected) {
+        btn.classList.add('border-ink', 'bg-ink', 'text-paper-text');
+        btn.classList.remove('border-ink/20', 'bg-transparent', 'text-ink', 'hover:border-ink/50');
+        sub?.classList.add('text-paper-muted');
+        sub?.classList.remove('text-ink-muted');
+      } else {
+        btn.classList.remove('border-ink', 'bg-ink', 'text-paper-text');
+        btn.classList.add('border-ink/20', 'bg-transparent', 'text-ink', 'hover:border-ink/50');
+        sub?.classList.remove('text-paper-muted');
+        sub?.classList.add('text-ink-muted');
+      }
+    });
+  };
+
+  const recalculate = () => {
+    // Economies of scale taper smoothly for larger floorplates
+    const volumeFactor =
+      state.area <= 250
+        ? 1
+        : Math.max(0.76, 1 - ((state.area - 250) / 1250) * 0.24);
+
+    const rawCenter = Math.max(
+      175000,
+      state.area * state.ratePerSqm * volumeFactor * state.autoMultiplier
+    );
+
+    const minBudget = Math.round((rawCenter * 0.93) / 10000) * 10000;
+    const maxBudget = Math.round((rawCenter * 1.07) / 10000) * 10000;
+
+    const areaWeeks = state.area > 180 ? Math.floor((state.area - 100) / 260) : 0;
+    const minWeeks = Math.max(3, Math.round(state.baseWeeks + state.extraWeeks + areaWeeks));
+    const maxWeeks = minWeeks + (state.area > 700 || state.autoKey === 'knx' ? 2 : 1);
+
+    const baseGroups = Math.max(6, Math.round((state.area / 100) * state.groupsPer100Sqm));
+    const autoGroupBoost = state.autoKey === 'knx' ? 1.2 : state.autoKey === 'dali' ? 1.1 : 1;
+    const lowGroups = Math.max(6, Math.round(baseGroups * autoGroupBoost * 0.9));
+    const highGroups = Math.round(baseGroups * autoGroupBoost * 1.12);
+
+    state.budgetText = `${formatNumber(minBudget)} – ${formatNumber(maxBudget)} ₽`;
+    state.weeksText = `${minWeeks}–${maxWeeks} ${pluralizeWeeks(maxWeeks)}`;
+    state.groupsText = `~${lowGroups}–${highGroups} групп`;
+
+    if (areaOutput) areaOutput.textContent = `${formatNumber(state.area)} м²`;
+    if (budgetEl) budgetEl.textContent = state.budgetText;
+    if (weeksEl) weeksEl.textContent = state.weeksText;
+    if (groupsEl) groupsEl.textContent = state.groupsText;
+    if (summaryTypeEl) summaryTypeEl.textContent = state.typeLabel;
+    if (summaryAreaEl) summaryAreaEl.textContent = `${formatNumber(state.area)} м²`;
+    if (summaryAutoEl) summaryAutoEl.textContent = state.autoLabel;
+
+    if (rangeInput) {
+      const progress = ((state.area - 50) / (1500 - 50)) * 100;
+      rangeInput.style.setProperty('--range-progress', `${progress.toFixed(2)}%`);
+      rangeInput.setAttribute('aria-valuenow', String(state.area));
+    }
+  };
+
+  typeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.typeKey = btn.dataset.calcType || 'restaurant';
+      state.typeLabel = btn.dataset.label || '';
+      state.ratePerSqm = Number(btn.dataset.rate) || 2900;
+      state.groupsPer100Sqm = Number(btn.dataset.groups) || 8;
+      state.baseWeeks = Number(btn.dataset.weeks) || 3;
+      setRadioVisuals(typeButtons, btn);
+      recalculate();
+    });
+  });
+
+  autoButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.autoKey = btn.dataset.calcAuto || 'dali';
+      state.autoLabel = btn.dataset.label || '';
+      state.autoMultiplier = Number(btn.dataset.mult) || 1;
+      state.extraWeeks = Number(btn.dataset.extraWeeks) || 0;
+      setRadioVisuals(autoButtons, btn);
+      recalculate();
+    });
+  });
+
+  rangeInput?.addEventListener('input', () => {
+    state.area = Number(rangeInput.value) || 320;
+    recalculate();
+  });
+
+  sendBtn?.addEventListener('click', () => {
+    const payload = {
+      typeLabel: state.typeLabel,
+      area: `${formatNumber(state.area)} м²`,
+      autoLabel: state.autoLabel,
+      budgetText: state.budgetText,
+      weeksText: state.weeksText,
+      groupsText: state.groupsText,
+    };
+
+    window.dispatchEvent(new CustomEvent('lumen:attach-estimate', { detail: payload }));
+
+    const auditSection = document.getElementById('audit');
+    auditSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const nameField = document.getElementById('audit-name') as HTMLInputElement | null;
+    window.setTimeout(() => {
+      nameField?.focus({ preventScroll: true });
+    }, 350);
+  });
+
+  recalculate();
+</script>

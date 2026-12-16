@@ -1,0 +1,134 @@
+---
+const navItems = [
+  { href: '#projects', label: 'Проекты' },
+  { href: '#calculator', label: 'Расчёт сметы' },
+  { href: '#process', label: 'Методология' },
+  { href: '#audit', label: 'Контакты' },
+];
+---
+
+<header
+  id="site-header"
+  data-scrolled="false"
+  class="site-header fixed inset-x-0 top-0 z-50 border-b border-transparent"
+>
+  <div class="mx-auto flex h-18 max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+    <a
+      href="#top"
+      class="group flex items-baseline gap-3 text-paper-text transition-[color] duration-200 hover:text-brass"
+      aria-label="LUMEN & CO — на главную"
+    >
+      <span class="font-display text-xl font-medium tracking-[0.08em] sm:text-2xl">
+        LUMEN &amp; CO
+      </span>
+      <span class="hidden text-xs text-paper-muted lg:inline">
+        Москва · Санкт-Петербург
+      </span>
+    </a>
+
+    <nav aria-label="Основная навигация" class="hidden items-center gap-8 md:flex">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="text-sm text-paper-muted transition-[color] duration-200 hover:text-paper-text"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="#audit"
+        class="hidden min-h-[44px] items-center border border-brass/70 px-4 text-sm font-medium text-paper-text transition-[background-color,color,border-color] duration-200 hover:border-brass hover:bg-brass hover:text-ink sm:inline-flex"
+      >
+        Заказать аудит
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="inline-flex h-11 w-11 items-center justify-center border border-paper-text/20 text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Открыть меню навигации"
+      >
+        <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <line x1="3" y1="8" x2="21" y2="8" />
+          <line x1="3" y1="16" x2="21" y2="16" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-t border-paper-text/12 bg-graphite/98 backdrop-blur-md md:hidden"
+  >
+    <nav aria-label="Мобильная навигация" class="mx-auto flex max-w-[1360px] flex-col px-5 py-4">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          data-mobile-nav-link
+          class="flex min-h-[48px] items-center justify-between border-b border-paper-text/10 text-base text-paper-text transition-[color] duration-200 hover:text-brass"
+        >
+          <span>{item.label}</span>
+          <span class="font-mono-tech text-xs text-paper-muted" aria-hidden="true">→</span>
+        </a>
+      ))}
+      <a
+        href="#audit"
+        data-mobile-nav-link
+        class="mt-4 flex min-h-[48px] items-center justify-center bg-brass px-5 text-sm font-medium text-ink transition-[background-color] duration-200 hover:bg-brass-hover"
+      >
+        Записаться на светотехнический аудит
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  const updateScrollHeader = () => {
+    if (!header) return;
+    header.dataset.scrolled = window.scrollY > 20 ? 'true' : 'false';
+  };
+
+  updateScrollHeader();
+  window.addEventListener('scroll', updateScrollHeader, { passive: true });
+
+  const setMenuState = (open: boolean) => {
+    if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
+    drawer.hidden = !open;
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuState(!isOpen);
+  });
+
+  drawer?.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuState(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuState(false);
+      toggleBtn.focus();
+    }
+  });
+</script>

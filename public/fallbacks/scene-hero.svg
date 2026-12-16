@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#161513"/>
+  <rect x="64" y="64" width="1472" height="772" stroke="#F4F1EA" stroke-opacity="0.12"/>
+  <line x1="64" y1="680" x2="1536" y2="680" stroke="#F4F1EA" stroke-opacity="0.18"/>
+  <line x1="420" y1="64" x2="420" y2="680" stroke="#F4F1EA" stroke-opacity="0.09"/>
+  <line x1="1180" y1="64" x2="1180" y2="680" stroke="#F4F1EA" stroke-opacity="0.09"/>
+  <path d="M520 120L710 680H330L520 120Z" fill="url(#coneA)"/>
+  <path d="M1080 120L1280 680H880L1080 120Z" fill="url(#coneB)"/>
+  <rect x="440" y="540" width="720" height="140" fill="#201E1A" stroke="#F4F1EA" stroke-opacity="0.18"/>
+  <rect x="520" y="492" width="560" height="18" fill="#2A2721" stroke="#D4A359" stroke-opacity="0.45"/>
+  <circle cx="520" cy="120" r="5" fill="#D4A359"/>
+  <circle cx="1080" cy="120" r="5" fill="#D4A359"/>
+  <text x="108" y="126" fill="#B6B0A2" font-family="monospace" font-size="16">РАЗВЁРТКА ИНТЕРЬЕРА · ОСЬ A-A · УГОЛ ОПТИКИ 15°</text>
+  <text x="108" y="758" fill="#D4A359" font-family="monospace" font-size="15">LUMEN &amp; CO · АРХИТЕКТУРНАЯ СВЕТОМОДЕЛЬ</text>
+  <defs>
+    <linearGradient id="coneA" x1="520" y1="120" x2="520" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D4A359" stop-opacity="0.44"/>
+      <stop offset="1" stop-color="#D4A359" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="coneB" x1="1080" y1="120" x2="1080" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D4A359" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#D4A359" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+</svg>

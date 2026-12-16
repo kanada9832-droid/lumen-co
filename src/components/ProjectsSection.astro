@@ -1,0 +1,244 @@
+---
+import {
+  PROJECT_CASES,
+  unsplashSrcSet,
+  unsplashUrl,
+} from '../data/lightingData';
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section
+  id="projects"
+  aria-labelledby="projects-heading"
+  class="scroll-mt-20 border-t border-paper-text/12 bg-graphite py-20 sm:py-28"
+>
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 gap-6 pb-14 lg:grid-cols-12 lg:items-end lg:pb-20">
+      <div class="lg:col-span-7">
+        <h2
+          id="projects-heading"
+          class="font-display text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.08] font-normal tracking-[-0.02em] text-paper-text"
+        >
+          Избранные проекты
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="max-w-[46ch] text-base leading-[1.6] text-paper-muted">
+          Три реализованных кейса с расчётом светораспределения, ограничением слепящего дискомфорта и замером реального снижения энергопотребления.
+        </p>
+      </div>
+    </div>
+
+    <div class="divide-y divide-paper-text/14 border-t border-b border-paper-text/14">
+      {PROJECT_CASES.map((item, index) => (
+        <article
+          class="grid grid-cols-1 gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20"
+          data-case-article={item.id}
+        >
+          <!-- Visual Before / After Optical Stage -->
+          <div class:list={['lg:col-span-7', index % 2 === 1 ? 'lg:order-2' : 'lg:order-1']}>
+            <figure
+              class="case-stage border border-paper-text/14 bg-graphite-elevated"
+              data-case-stage={item.id}
+              data-stage="after"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-graphite sm:aspect-[3/2]">
+                <img
+                  src={unsplashUrl(item.photoId, 1400)}
+                  srcset={unsplashSrcSet(item.photoId)}
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  alt={item.photoAlt}
+                  width="1400"
+                  height="933"
+                  loading="lazy"
+                  decoding="async"
+                  data-fallback={`${basePath}${item.fallbackSrc}`}
+                  class="case-photo h-full w-full object-cover"
+                />
+
+                <!-- Optical layers for Before vs After lighting comparison -->
+                <div class="case-before-layer pointer-events-none absolute inset-0" aria-hidden="true"></div>
+                <div class="case-after-layer pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+                <!-- On-stage photometric diagnostic caption -->
+                <div class="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5">
+                  <div class="relative min-h-[68px]">
+                    <div class="case-diag-after absolute inset-x-0 bottom-0 border border-brass/35 bg-graphite/86 px-3.5 py-2.5 backdrop-blur-sm">
+                      <p class="font-mono-tech text-xs text-brass">{item.afterMetrics}</p>
+                      <p class="mt-1 text-xs leading-snug text-paper-text/90 sm:text-sm">
+                        {item.afterSummary}
+                      </p>
+                    </div>
+                    <div class="case-diag-before absolute inset-x-0 bottom-0 border border-paper-text/28 bg-graphite/88 px-3.5 py-2.5 backdrop-blur-sm">
+                      <p class="font-mono-tech text-xs text-paper-text/80">{item.beforeMetrics}</p>
+                      <p class="mt-1 text-xs leading-snug text-paper-muted sm:text-sm">
+                        {item.beforeSummary}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Before / After Switcher Bar -->
+              <figcaption class="flex flex-col gap-3 border-t border-paper-text/14 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
+                <span class="text-xs text-paper-muted">
+                  Сравнение оптического сценария
+                </span>
+                <div
+                  role="radiogroup"
+                  aria-label={`Переключатель До и После для проекта ${item.title}`}
+                  class="grid grid-cols-2 border border-paper-text/18 bg-graphite p-0.5"
+                >
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-case-toggle="before"
+                    data-case-target={item.id}
+                    class="min-h-[40px] cursor-pointer px-3 text-xs font-medium text-paper-muted transition-[background-color,color] duration-200 hover:text-paper-text sm:px-4"
+                  >
+                    До светодизайна
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="true"
+                    data-case-toggle="after"
+                    data-case-target={item.id}
+                    class="min-h-[40px] cursor-pointer bg-brass px-3 text-xs font-medium text-ink transition-[background-color,color] duration-200 sm:px-4"
+                  >
+                    После светодизайна
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Editorial Engineering Specification Column -->
+          <div class:list={['flex flex-col justify-between gap-7 lg:col-span-5', index % 2 === 1 ? 'lg:order-1' : 'lg:order-2']}>
+            <div>
+              <p class="font-mono-tech text-xs text-paper-muted">
+                {item.location} · {item.year} · {item.typology}
+              </p>
+              <h3 class="mt-3 font-display text-[clamp(1.6rem,2.3vw,2.2rem)] leading-[1.15] font-normal text-paper-text">
+                {item.title}
+              </h3>
+
+              <!-- Key Photometric Metrics -->
+              <dl class="mt-6 grid grid-cols-2 border-t border-b border-paper-text/14 sm:grid-cols-4 lg:grid-cols-2">
+                <div class="border-r border-b border-paper-text/14 py-3.5 pr-3 sm:border-b-0 lg:border-b">
+                  <dt class="text-xs text-paper-muted">Площадь</dt>
+                  <dd class="font-mono-tech mt-1 text-base font-medium text-paper-text">{item.area}</dd>
+                </div>
+                <div class="border-b border-paper-text/14 py-3.5 pl-3 sm:border-r sm:border-b-0 sm:pr-3 lg:border-r-0 lg:border-b lg:pr-0">
+                  <dt class="text-xs text-paper-muted">Группы света</dt>
+                  <dd class="font-mono-tech mt-1 text-base font-medium text-paper-text">{item.groups}</dd>
+                </div>
+                <div class="border-r border-paper-text/14 py-3.5 pr-3 sm:pl-3 lg:pl-0">
+                  <dt class="text-xs text-paper-muted">Цветопередача</dt>
+                  <dd class="font-mono-tech mt-1 text-base font-medium text-brass">{item.cri}</dd>
+                </div>
+                <div class="py-3.5 pl-3">
+                  <dt class="text-xs text-paper-muted">Экономия энергии</dt>
+                  <dd class="font-mono-tech mt-1 text-base font-medium text-brass">{item.energySaving}</dd>
+                </div>
+              </dl>
+
+              <!-- Task & Engineering Solution -->
+              <div class="mt-6 space-y-4 text-sm leading-[1.65] text-paper-muted sm:text-base">
+                <div>
+                  <span class="font-medium text-paper-text">Задача.</span> {item.task}
+                </div>
+                <div>
+                  <span class="font-medium text-paper-text">Решение.</span> {item.solution}
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Technical Photometric Schematic -->
+            <div class="border border-paper-text/14 bg-graphite-elevated p-4">
+              <p class="font-mono-tech text-xs text-paper-muted">{item.schemeTitle}</p>
+              {item.schemeType === 'restaurant' && (
+                <svg viewBox="0 0 420 120" class="mt-3 h-24 w-full" fill="none" aria-hidden="true">
+                  <path d="M24 98V52C24 22 78 12 132 12C186 12 210 26 210 52C210 26 234 12 288 12C342 12 396 22 396 52V98" stroke="#F4F1EA" stroke-opacity="0.28" stroke-width="1.2"/>
+                  <line x1="16" y1="98" x2="404" y2="98" stroke="#F4F1EA" stroke-opacity="0.35"/>
+                  <line x1="132" y1="12" x2="132" y2="34" stroke="#D4A359" stroke-width="1.4"/>
+                  <line x1="288" y1="12" x2="288" y2="34" stroke="#D4A359" stroke-width="1.4"/>
+                  <path d="M132 34L162 98H102L132 34Z" fill="#D4A359" fill-opacity="0.22"/>
+                  <path d="M288 34L318 98H258L288 34Z" fill="#D4A359" fill-opacity="0.22"/>
+                  <path d="M36 96L24 38L52 96H36Z" fill="#D4A359" fill-opacity="0.18"/>
+                  <rect x="108" y="80" width="48" height="4" fill="#D4A359"/>
+                  <rect x="264" y="80" width="48" height="4" fill="#D4A359"/>
+                  <text x="104" y="114" fill="#B6B0A2" font-family="monospace" font-size="9">10° · 115 лк</text>
+                  <text x="260" y="114" fill="#B6B0A2" font-family="monospace" font-size="9">UGR &lt; 11</text>
+                  <text x="24" y="114" fill="#D4A359" font-family="monospace" font-size="9">15° свод</text>
+                </svg>
+              )}
+              {item.schemeType === 'villa' && (
+                <svg viewBox="0 0 420 120" class="mt-3 h-24 w-full" fill="none" aria-hidden="true">
+                  <rect x="20" y="16" width="236" height="82" stroke="#F4F1EA" stroke-opacity="0.26" stroke-width="1.2"/>
+                  <line x1="256" y1="16" x2="256" y2="98" stroke="#D4A359" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <line x1="16" y1="98" x2="404" y2="98" stroke="#F4F1EA" stroke-opacity="0.35"/>
+                  <path d="M110 18L142 98H78L110 18Z" fill="#D4A359" fill-opacity="0.2"/>
+                  <path d="M214 18L240 98H188L214 18Z" fill="#D4A359" fill-opacity="0.16"/>
+                  <path d="M338 98L302 22H374L338 98Z" fill="#D4A359" fill-opacity="0.24"/>
+                  <line x1="338" y1="98" x2="338" y2="26" stroke="#F4F1EA" stroke-opacity="0.3"/>
+                  <text x="28" y="114" fill="#B6B0A2" font-family="monospace" font-size="9">Бетонная плита + паз dark-light</text>
+                  <text x="262" y="114" fill="#D4A359" font-family="monospace" font-size="9">Витраж 4.6м · 2700K лес</text>
+                </svg>
+              )}
+              {item.schemeType === 'hotel' && (
+                <svg viewBox="0 0 420 120" class="mt-3 h-24 w-full" fill="none" aria-hidden="true">
+                  <rect x="24" y="18" width="372" height="80" stroke="#F4F1EA" stroke-opacity="0.26" stroke-width="1.2"/>
+                  <rect x="112" y="64" width="196" height="34" fill="#23201B" stroke="#F4F1EA" stroke-opacity="0.22"/>
+                  <line x1="112" y1="54" x2="308" y2="54" stroke="#D4A359" stroke-width="2"/>
+                  <path d="M112 54L308 54L324 20H96L112 54Z" fill="#D4A359" fill-opacity="0.16"/>
+                  <path d="M136 54L154 88H118L136 54Z" fill="#D4A359" fill-opacity="0.24"/>
+                  <rect x="26" y="92" width="368" height="5" fill="#D4A359" fill-opacity="0.45"/>
+                  <text x="26" y="114" fill="#D4A359" font-family="monospace" font-size="9">Ночной контур 1 лк</text>
+                  <text x="180" y="114" fill="#B6B0A2" font-family="monospace" font-size="9">Чтение 18° · Сцены DALI-2</text>
+                </svg>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const toggleButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-case-toggle]')
+  );
+
+  const setCaseStage = (caseId: string, stage: 'before' | 'after') => {
+    const stageEl = document.querySelector<HTMLElement>(`[data-case-stage="${caseId}"]`);
+    if (!stageEl) return;
+    stageEl.dataset.stage = stage;
+
+    const groupButtons = toggleButtons.filter((btn) => btn.dataset.caseTarget === caseId);
+    groupButtons.forEach((btn) => {
+      const isSelected = btn.dataset.caseToggle === stage;
+      btn.setAttribute('aria-checked', String(isSelected));
+      if (isSelected) {
+        btn.classList.add('bg-brass', 'text-ink');
+        btn.classList.remove('text-paper-muted', 'hover:text-paper-text');
+      } else {
+        btn.classList.remove('bg-brass', 'text-ink');
+        btn.classList.add('text-paper-muted', 'hover:text-paper-text');
+      }
+    });
+  };
+
+  toggleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.caseTarget;
+      const mode = btn.dataset.caseToggle as 'before' | 'after' | undefined;
+      if (target && mode) {
+        setCaseStage(target, mode);
+      }
+    });
+  });
+</script>

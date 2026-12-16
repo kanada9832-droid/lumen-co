@@ -1,0 +1,236 @@
+---
+import {
+  HERO_IMAGE,
+  HERO_LIGHTING_MODES,
+  unsplashSrcSet,
+  unsplashUrl,
+} from '../data/lightingData';
+
+const defaultMode = HERO_LIGHTING_MODES[0];
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section
+  id="top"
+  data-hero-root
+  data-scene={defaultMode.id}
+  class="hero-lighting-root relative overflow-hidden bg-graphite pt-26 pb-16 sm:pt-30 sm:pb-24 lg:pt-32"
+>
+  <div class="hero-backdrop-wash pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <!-- Top Editorial Thesis (Full-width Swiss composition, no 50/50 template split) -->
+    <div class="grid grid-cols-1 gap-6 pb-8 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-10">
+      <div class="lg:col-span-8">
+        <h1 class="font-display text-[clamp(2.35rem,5.4vw,5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-paper-text">
+          Свет, который строит объём и тишину в архитектуре
+        </h1>
+      </div>
+
+      <div class="flex flex-col items-start gap-5 lg:col-span-4 lg:pb-1">
+        <p class="max-w-[38ch] text-base leading-[1.6] text-paper-muted">
+          Проектируем архитектурное освещение для ресторанов, частных резиденций и бутик-отелей: от расчёта в DIALux evo до ночной юстировки оптики.
+        </p>
+        <a
+          href="#calculator"
+          class="inline-flex min-h-[46px] items-center gap-3 bg-brass px-6 text-sm font-medium text-ink transition-[background-color,transform] duration-200 hover:bg-brass-hover active:translate-y-px"
+        >
+          <span>Рассчитать смету проекта</span>
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Architectural Stage + Lighting Console -->
+    <div class="border border-paper-text/14 bg-graphite-elevated">
+      <!-- Visual Optical Viewport -->
+      <div class="relative aspect-[4/3] w-full overflow-hidden bg-graphite sm:aspect-[16/9] lg:aspect-[21/10]">
+        <img
+          src={unsplashUrl(HERO_IMAGE.id, 1600)}
+          srcset={unsplashSrcSet(HERO_IMAGE.id)}
+          sizes="(max-width: 640px) 100vw, (max-width: 1360px) 94vw, 1280px"
+          alt={HERO_IMAGE.alt}
+          width="1600"
+          height="900"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          data-fallback={`${basePath}${HERO_IMAGE.fallback}`}
+          class="hero-stage-photo h-full w-full object-cover object-center"
+        />
+
+        <!-- Multi-layer physical lighting simulation driven by CSS custom properties -->
+        <div class="hero-layer-cove pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-layer-cool pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-layer-spots pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-layer-drama-cones pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-layer-shadows pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+        <!-- Subtle optical reticle overlay inside stage bottom-left -->
+        <div class="pointer-events-none absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3 sm:inset-x-6 sm:bottom-5">
+          <div class="bg-graphite/82 px-3.5 py-2.5 backdrop-blur-sm border border-paper-text/14">
+            <p class="font-mono-tech text-xs text-brass" data-hero-active-label>
+              {defaultMode.label}
+            </p>
+            <p class="mt-0.5 font-mono-tech text-xs text-paper-text/85" data-hero-lux>
+              {defaultMode.luxSummary} · {defaultMode.contrastRatio}
+            </p>
+          </div>
+
+          <div class="hidden bg-graphite/82 px-3.5 py-2.5 backdrop-blur-sm border border-paper-text/14 sm:block">
+            <p class="font-mono-tech text-xs text-paper-muted">
+              Симуляция оптических слоёв · Сцена 01
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lighting Console Bar ("Световой пульт") -->
+      <div class="grid grid-cols-1 border-t border-paper-text/14 lg:grid-cols-12">
+        <!-- Segmented Mode Selector -->
+        <div class="border-b border-paper-text/14 p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="lighting-console-label" class="text-sm font-medium text-paper-text">
+                Световой пульт сцены
+              </span>
+              <span class="font-mono-tech text-xs text-paper-muted">
+                DALI-2 · 3 пресета
+              </span>
+            </div>
+
+            <div
+              role="radiogroup"
+              aria-labelledby="lighting-console-label"
+              class="grid grid-cols-1 gap-2 sm:grid-cols-3"
+              data-scene-radiogroup
+            >
+              {HERO_LIGHTING_MODES.map((mode, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={idx === 0 ? 'true' : 'false'}
+                  tabindex={idx === 0 ? 0 : -1}
+                  data-scene-btn={mode.id}
+                  data-kelvin={mode.kelvin}
+                  data-cri={mode.cri}
+                  data-power={mode.powerKw}
+                  data-lux={`${mode.luxSummary} · ${mode.contrastRatio}`}
+                  data-label={mode.label}
+                  data-note={mode.note}
+                  class:list={[
+                    'group flex min-h-[48px] cursor-pointer flex-col items-start justify-center border px-3.5 py-2.5 text-left transition-[background-color,border-color,color] duration-200',
+                    idx === 0
+                      ? 'border-brass bg-brass/14 text-paper-text'
+                      : 'border-paper-text/16 bg-graphite text-paper-muted hover:border-paper-text/36 hover:text-paper-text',
+                  ]}
+                >
+                  <span class="text-sm font-medium leading-snug">{mode.label}</span>
+                  <span class="font-mono-tech mt-0.5 text-xs text-brass">
+                    {mode.kelvin} · {mode.powerKw}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <p class="text-sm leading-[1.55] text-paper-muted" data-hero-note aria-live="polite">
+              {defaultMode.note}
+            </p>
+          </div>
+        </div>
+
+        <!-- Technical Telemetry Readout -->
+        <dl
+          class="grid grid-cols-1 divide-y divide-paper-text/14 bg-graphite sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-5"
+          aria-live="polite"
+        >
+          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5 sm:flex-col sm:justify-between sm:p-5 lg:p-6">
+            <dt class="text-xs text-paper-muted">Температура</dt>
+            <dd class="font-mono-tech whitespace-nowrap text-base font-medium text-paper-text sm:mt-3 sm:text-xl xl:text-2xl" data-hero-kelvin>
+              {defaultMode.kelvin}
+            </dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5 sm:flex-col sm:justify-between sm:p-5 lg:p-6">
+            <dt class="text-xs text-paper-muted">Цветопередача</dt>
+            <dd class="font-mono-tech whitespace-nowrap text-base font-medium text-brass sm:mt-3 sm:text-lg xl:text-xl" data-hero-cri>
+              {defaultMode.cri}
+            </dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5 sm:flex-col sm:justify-between sm:p-5 lg:p-6">
+            <dt class="text-xs text-paper-muted">Нагрузка сцены</dt>
+            <dd class="font-mono-tech whitespace-nowrap text-base font-medium text-paper-text sm:mt-3 sm:text-xl xl:text-2xl" data-hero-power>
+              {defaultMode.powerKw}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const heroRoot = document.querySelector<HTMLElement>('[data-hero-root]');
+  const radioGroup = document.querySelector<HTMLElement>('[data-scene-radiogroup]');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-scene-btn]'));
+
+  const kelvinEl = document.querySelector<HTMLElement>('[data-hero-kelvin]');
+  const criEl = document.querySelector<HTMLElement>('[data-hero-cri]');
+  const powerEl = document.querySelector<HTMLElement>('[data-hero-power]');
+  const luxEl = document.querySelector<HTMLElement>('[data-hero-lux]');
+  const activeLabelEl = document.querySelector<HTMLElement>('[data-hero-active-label]');
+  const noteEl = document.querySelector<HTMLElement>('[data-hero-note]');
+
+  const activeClasses = ['border-brass', 'bg-brass/14', 'text-paper-text'];
+  const inactiveClasses = ['border-paper-text/16', 'bg-graphite', 'text-paper-muted', 'hover:border-paper-text/36', 'hover:text-paper-text'];
+
+  const activateMode = (target: HTMLButtonElement, moveFocus = false) => {
+    const sceneId = target.dataset.sceneBtn;
+    if (!heroRoot || !sceneId) return;
+
+    heroRoot.dataset.scene = sceneId;
+
+    buttons.forEach((btn) => {
+      const isSelected = btn === target;
+      btn.setAttribute('aria-checked', String(isSelected));
+      btn.tabIndex = isSelected ? 0 : -1;
+
+      if (isSelected) {
+        btn.classList.remove(...inactiveClasses);
+        btn.classList.add(...activeClasses);
+      } else {
+        btn.classList.remove(...activeClasses);
+        btn.classList.add(...inactiveClasses);
+      }
+    });
+
+    if (kelvinEl && target.dataset.kelvin) kelvinEl.textContent = target.dataset.kelvin;
+    if (criEl && target.dataset.cri) criEl.textContent = target.dataset.cri;
+    if (powerEl && target.dataset.power) powerEl.textContent = target.dataset.power;
+    if (luxEl && target.dataset.lux) luxEl.textContent = target.dataset.lux;
+    if (activeLabelEl && target.dataset.label) activeLabelEl.textContent = target.dataset.label;
+    if (noteEl && target.dataset.note) noteEl.textContent = target.dataset.note;
+
+    if (moveFocus) {
+      target.focus();
+    }
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => activateMode(btn));
+  });
+
+  radioGroup?.addEventListener('keydown', (event) => {
+    const currentIndex = buttons.findIndex((btn) => btn.getAttribute('aria-checked') === 'true');
+    if (currentIndex < 0) return;
+
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      activateMode(buttons[(currentIndex + 1) % buttons.length], true);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      activateMode(buttons[(currentIndex - 1 + buttons.length) % buttons.length], true);
+    }
+  });
+</script>

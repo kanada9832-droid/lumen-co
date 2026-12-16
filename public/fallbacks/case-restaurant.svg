@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 933" fill="none">
+  <rect width="1400" height="933" fill="#151412"/>
+  <path d="M120 740V380C120 200 280 120 440 120C600 120 700 200 700 380C700 200 800 120 960 120C1120 120 1280 200 1280 380V740" stroke="#F4F1EA" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="80" y1="740" x2="1320" y2="740" stroke="#F4F1EA" stroke-opacity="0.24"/>
+  <path d="M440 240L570 740H310L440 240Z" fill="url(#restBeam)"/>
+  <path d="M960 240L1090 740H830L960 240Z" fill="url(#restBeam)"/>
+  <line x1="440" y1="120" x2="440" y2="240" stroke="#D4A359" stroke-width="1.5"/>
+  <line x1="960" y1="120" x2="960" y2="240" stroke="#D4A359" stroke-width="1.5"/>
+  <rect x="340" y="610" width="200" height="14" fill="#292520" stroke="#D4A359" stroke-opacity="0.5"/>
+  <rect x="860" y="610" width="200" height="14" fill="#292520" stroke="#D4A359" stroke-opacity="0.5"/>
+  <text x="120" y="820" fill="#B6B0A2" font-family="monospace" font-size="16">РЕСТОРАН «ТЕРРУАР» · СВОДЧАТЫЙ ЗАЛ XIX ВЕКА · 2400K / 10°</text>
+  <defs>
+    <linearGradient id="restBeam" x1="0" y1="240" x2="0" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D4A359" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#D4A359" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+</svg>
