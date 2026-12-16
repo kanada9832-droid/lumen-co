@@ -273,4 +273,31 @@ const defaultMode = HERO_LIGHTING_MODES[0];
       activateMode(buttons[(currentIndex - 1 + buttons.length) % buttons.length], true);
     }
   });
+
+  // Preload and decode the 2 inactive Hero lighting scenes (4000K and 2400K) after window.load
+  // so preset switching happens instantaneously with zero flash
+  const preloadInactiveHeroScenes = () => {
+    sceneLayers.forEach((layer) => {
+      if (layer.dataset.layer === heroRoot?.dataset.scene) return;
+      const img = layer.querySelector<HTMLImageElement>('img');
+      if (!img) return;
+      img.loading = 'eager';
+      const decodeWhenReady = () => {
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {});
+        }
+      };
+      if (img.complete) {
+        decodeWhenReady();
+      } else {
+        img.addEventListener('load', decodeWhenReady, { once: true });
+      }
+    });
+  };
+
+  if (document.readyState === 'complete') {
+    preloadInactiveHeroScenes();
+  } else {
+    window.addEventListener('load', preloadInactiveHeroScenes, { once: true });
+  }
 </script>

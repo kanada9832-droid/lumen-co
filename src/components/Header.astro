@@ -68,9 +68,16 @@ const navItems = [
   </div>
 
   <div
+    id="mobile-nav-backdrop"
+    hidden
+    aria-hidden="true"
+    class="fixed inset-x-0 top-16 bottom-0 z-40 bg-graphite/78 backdrop-blur-xs md:hidden"
+  ></div>
+
+  <div
     id="mobile-nav-drawer"
     hidden
-    class="border-t border-paper-text/14 bg-graphite/98 backdrop-blur-md overscroll-contain md:hidden"
+    class="relative z-50 border-t border-paper-text/14 bg-graphite/98 backdrop-blur-md overscroll-contain md:hidden"
   >
     <nav aria-label="Мобильная навигация" class="mx-auto flex max-w-[1360px] flex-col px-5 py-4">
       {navItems.map((item) => (
@@ -100,6 +107,7 @@ const navItems = [
   const header = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
+  const backdrop = document.getElementById('mobile-nav-backdrop');
   const iconOpen = document.getElementById('menu-icon-open');
   const iconClose = document.getElementById('menu-icon-close');
 
@@ -116,9 +124,12 @@ const navItems = [
     toggleBtn.setAttribute('aria-expanded', String(open));
     toggleBtn.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
     drawer.hidden = !open;
+    if (backdrop) backdrop.hidden = !open;
     iconOpen.classList.toggle('hidden', open);
     iconClose.classList.toggle('hidden', !open);
   };
+
+  backdrop?.addEventListener('click', () => setMenuState(false));
 
   toggleBtn?.addEventListener('click', () => {
     const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';

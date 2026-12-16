@@ -67,21 +67,21 @@ const channels = [
           <!-- Direct Telegram & WhatsApp Channels -->
           <div class="mt-7 border-t border-paper-text/14 pt-6">
             <p class="text-xs text-paper-muted">Написать инженеру напрямую</p>
-            <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <a
                 href={SITE_CONFIG.contacts.telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cfg-telegram
-                class="flex min-h-[46px] items-center justify-between border border-paper-text/22 bg-graphite-elevated px-4 text-sm font-medium text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass"
+                class="flex min-h-[46px] min-w-0 items-center justify-between gap-3 border border-paper-text/22 bg-graphite-elevated px-3.5 text-sm font-medium text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass"
               >
-                <span class="flex items-center gap-2.5">
+                <span class="flex shrink-0 items-center gap-2">
                   <svg class="h-4 w-4 shrink-0 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                     <path d="M21.5 3.5L2.5 10.8l6.8 2.4 2.5 6.8 3.6-4.2 5.4 3.6 0.7-15.9z" />
                   </svg>
                   <span translate="no">Telegram</span>
                 </span>
-                <span translate="no" class="font-mono-tech text-xs text-paper-muted">{SITE_CONFIG.contacts.telegramHandle}</span>
+                <span translate="no" class="min-w-0 truncate font-mono-tech text-xs text-paper-muted">{SITE_CONFIG.contacts.telegramHandle}</span>
               </a>
 
               <a
@@ -89,16 +89,16 @@ const channels = [
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cfg-whatsapp
-                class="flex min-h-[46px] items-center justify-between border border-paper-text/22 bg-graphite-elevated px-4 text-sm font-medium text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass"
+                class="flex min-h-[46px] min-w-0 items-center justify-between gap-3 border border-paper-text/22 bg-graphite-elevated px-3.5 text-sm font-medium text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass"
               >
-                <span class="flex items-center gap-2.5">
+                <span class="flex shrink-0 items-center gap-2">
                   <svg class="h-4 w-4 shrink-0 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                     <path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.8-1.2A9 9 0 1 0 12 3z" />
                     <path d="M9.5 9.5c.3 1.8 2.2 3.7 4 4l1.3-.9 1.7.8-.4 1.6c-.9.3-2.6.1-4.5-1.4-1.8-1.4-2.8-3.1-2.6-4.3l1.5-.8z" />
                   </svg>
                   <span translate="no">WhatsApp</span>
                 </span>
-                <span class="font-mono-tech text-xs text-paper-muted">Чат бюро</span>
+                <span class="shrink-0 whitespace-nowrap font-mono-tech text-xs text-paper-muted">Чат бюро</span>
               </a>
             </div>
           </div>

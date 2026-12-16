@@ -234,6 +234,22 @@ textarea {
   transition: opacity 220ms var(--ease-architect);
 }
 
+/* Hard guarantee: Before layer is fully removed in After / DIALux modes,
+   even if an inline --ba-pos is ever left on the stage element */
+.ba-before-clip {
+  transition: opacity 240ms var(--ease-architect);
+}
+
+.ba-stage[data-view="after"] .ba-before-clip,
+.ba-stage[data-view="dialux"] .ba-before-clip {
+  clip-path: inset(0 100% 0 0) !important;
+  opacity: 0;
+}
+
+.ba-stage:not([data-view="split"]) [data-ba-viewport] {
+  cursor: default;
+}
+
 .ba-dialux-overlay {
   opacity: 0;
   pointer-events: none;

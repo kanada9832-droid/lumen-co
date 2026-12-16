@@ -149,18 +149,32 @@ import { SITE_CONFIG } from '../data/siteConfig';
     lastPrivacyTrigger?.focus();
   });
 
-  // Bottom-left Cookie Banner State
+  // Bottom-left Cookie Banner State: reveal only after scrollY > 180 so Hero above the fold stays unobstructed
   const cookieBanner = document.getElementById('cookie-banner');
   const acceptAllBtn = document.getElementById('cookie-accept-all');
   const essentialBtn = document.getElementById('cookie-essential-only');
 
-  try {
-    const saved = localStorage.getItem('lumen_cookie_consent');
-    if (!saved && cookieBanner) {
-      cookieBanner.hidden = false;
+  const hasSavedConsent = () => {
+    try {
+      return Boolean(localStorage.getItem('lumen_cookie_consent'));
+    } catch {
+      return false;
     }
-  } catch {
-    if (cookieBanner) cookieBanner.hidden = false;
+  };
+
+  let bannerRevealed = false;
+  const maybeRevealCookieBanner = () => {
+    if (bannerRevealed || !cookieBanner || hasSavedConsent()) return;
+    if (window.scrollY > 180) {
+      cookieBanner.hidden = false;
+      bannerRevealed = true;
+      window.removeEventListener('scroll', maybeRevealCookieBanner);
+    }
+  };
+
+  if (!hasSavedConsent()) {
+    maybeRevealCookieBanner();
+    window.addEventListener('scroll', maybeRevealCookieBanner, { passive: true });
   }
 
   const saveConsent = (level: 'all' | 'essential') => {
@@ -169,6 +183,8 @@ import { SITE_CONFIG } from '../data/siteConfig';
     } catch {
       // ignore storage errors
     }
+    bannerRevealed = true;
+    window.removeEventListener('scroll', maybeRevealCookieBanner);
     if (cookieBanner) cookieBanner.hidden = true;
     if (level === 'all') {
       window.dispatchEvent(new CustomEvent('lumen:cookie-accepted'));
