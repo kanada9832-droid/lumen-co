@@ -1,0 +1,90 @@
+{
+  "brand": {
+    "name": "LUMEN & CO",
+    "tagline": "Бюро архитектурного освещения и светотехнического инжиниринга",
+    "cities": "Москва · Санкт-Петербург"
+  },
+  "contacts": {
+    "phoneDisplay": "+7 (495) 142-88-40",
+    "phoneHref": "tel:+74951428840",
+    "email": "bureau@lumen-co.ru",
+    "telegramHandle": "@lumenco_bureau",
+    "telegramUrl": "https://t.me/lumenco_bureau",
+    "whatsappDisplay": "WhatsApp инженера",
+    "whatsappUrl": "https://wa.me/74951428840?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0.",
+    "address": "Москва, ул. Малая Бронная, 24, стр. 1",
+    "hours": "Пн–Пт, 10:00–20:00 (МСК)"
+  },
+  "legal": {
+    "isDemoConcept": true,
+    "demoNotice": "Портфолийный демо-концепт: реквизиты и интеграции вынесены в site-config.json и заменяются под реальное юрлицо без правки кода.",
+    "entityName": "ООО «Люмен Инжиниринг» (демо)",
+    "inn": "7703000000 (демо)",
+    "ogrn": "1247700000000 (демо)",
+    "legalAddress": "123104, г. Москва, ул. Малая Бронная, д. 24, стр. 1",
+    "privacyEmail": "privacy@lumen-co.ru",
+    "policyUpdated": "16 декабря 2026 г."
+  },
+  "calculator": {
+    "minFeeRub": 175000,
+    "objectTypes": [
+      {
+        "key": "restaurant",
+        "label": "Ресторан / Ритейл",
+        "subtitle": "Высокая плотность акцентов, барные и вечерние сцены",
+        "ratePerSqm": 2900,
+        "groupsPer100Sqm": 8.4,
+        "baseWeeks": 3
+      },
+      {
+        "key": "residence",
+        "label": "Частная резиденция",
+        "subtitle": "Скрытая интеграция в отделку, арт-объекты и ландшафт",
+        "ratePerSqm": 2500,
+        "groupsPer100Sqm": 7.2,
+        "baseWeeks": 3.5
+      },
+      {
+        "key": "hotel",
+        "label": "Отель / Офис",
+        "subtitle": "Типовые узлы номеров, лобби и циркадная автоматика",
+        "ratePerSqm": 2200,
+        "groupsPer100Sqm": 6.2,
+        "baseWeeks": 4
+      }
+    ],
+    "automationLevels": [
+      {
+        "key": "basic",
+        "label": "Базовый",
+        "subtitle": "Раздельное включение групп и фазовое диммирование",
+        "multiplier": 1.0,
+        "extraWeeks": 0
+      },
+      {
+        "key": "dali",
+        "label": "DALI-2",
+        "subtitle": "Адресное управление драйверами и программируемые сцены",
+        "multiplier": 1.24,
+        "extraWeeks": 1
+      },
+      {
+        "key": "knx",
+        "label": "KNX Smart",
+        "subtitle": "Свет, шторы, датчики присутствия и Tunable White",
+        "multiplier": 1.48,
+        "extraWeeks": 2
+      }
+    ]
+  },
+  "integrations": {
+    "webhookUrl": "",
+    "telegramProxyUrl": "",
+    "yandexMetrikaId": 0,
+    "goals": {
+      "estimateTransferred": "estimate_to_form",
+      "auditLeadSent": "audit_lead_submit",
+      "receiptOpened": "case_receipt_open"
+    }
+  }
+}
