@@ -68,16 +68,9 @@ const navItems = [
   </div>
 
   <div
-    id="mobile-nav-backdrop"
-    hidden
-    aria-hidden="true"
-    class="fixed inset-x-0 top-16 bottom-0 z-40 bg-graphite/78 backdrop-blur-xs md:hidden"
-  ></div>
-
-  <div
     id="mobile-nav-drawer"
     hidden
-    class="relative z-50 border-t border-paper-text/14 bg-graphite/98 backdrop-blur-md overscroll-contain md:hidden"
+    class="relative z-50 border-t border-paper-text/14 bg-graphite overscroll-contain md:hidden"
   >
     <nav aria-label="Мобильная навигация" class="mx-auto flex max-w-[1360px] flex-col px-5 py-4">
       {navItems.map((item) => (
@@ -103,6 +96,14 @@ const navItems = [
   </div>
 </header>
 
+<!-- Full-viewport dimmed backdrop OUTSIDE <header> so header backdrop-filter never clips fixed positioning -->
+<div
+  id="mobile-nav-backdrop"
+  hidden
+  aria-hidden="true"
+  class="fixed inset-0 z-40 bg-[#080807]/84 backdrop-blur-sm md:hidden"
+></div>
+
 <script>
   const header = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
@@ -125,6 +126,7 @@ const navItems = [
     toggleBtn.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
     drawer.hidden = !open;
     if (backdrop) backdrop.hidden = !open;
+    if (header) header.classList.toggle('bg-graphite', open);
     iconOpen.classList.toggle('hidden', open);
     iconClose.classList.toggle('hidden', !open);
   };
