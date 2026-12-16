@@ -5,57 +5,347 @@ import { PROCESS_STAGES } from '../data/lightingData';
 <section
   id="process"
   aria-labelledby="process-heading"
-  class="surface-alabaster scroll-mt-20 border-t border-ink/14 bg-alabaster py-20 text-ink sm:py-28"
+  class="surface-alabaster scroll-mt-18 border-t border-ink/14 bg-alabaster py-18 text-ink sm:py-24"
 >
   <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-    <div class="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
+    <div class="grid grid-cols-1 gap-5 pb-10 lg:grid-cols-12 lg:items-end lg:pb-14">
       <div class="lg:col-span-7">
         <h2
           id="process-heading"
-          class="font-display text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.08] font-normal tracking-[-0.02em] text-ink"
+          class="font-display text-[clamp(1.95rem,3.4vw,3.15rem)] leading-[1.08] font-normal tracking-[-0.02em] text-ink"
         >
-          Как мы проектируем
+          Инженерная матрица проектирования
         </h2>
       </div>
       <div class="lg:col-span-5">
         <p class="max-w-[46ch] text-base leading-[1.6] text-ink-muted">
-          Четыре последовательных инженерных этапа: каждый закрывается проверяемым документом для архитекторов, строителей и сметчиков.
+          Выберите этап слева, чтобы посмотреть реальный инженерный артефакт, который получает заказчик и строительная бригада.
         </p>
       </div>
     </div>
 
-    <ol class="divide-y divide-ink/14 border-t border-b border-ink/14">
-      {PROCESS_STAGES.map((stage) => (
-        <li class="grid grid-cols-1 gap-5 py-8 sm:py-11 lg:grid-cols-12 lg:gap-8">
-          <div class="flex items-baseline justify-between gap-4 lg:col-span-2 lg:flex-col lg:justify-start lg:gap-2">
-            <span class="font-mono-tech text-2xl font-medium text-brass-deep sm:text-3xl">
-              {stage.index}
-            </span>
-            <span class="font-mono-tech text-xs text-ink-muted">
-              {stage.duration}
-            </span>
-          </div>
+    <!-- Interactive 2-Column Engineering Matrix (replaces repetitive 01-04 list) -->
+    <div class="grid grid-cols-1 border border-ink/16 lg:grid-cols-12" data-process-matrix>
+      <!-- Left Stage Selector Rail -->
+      <div
+        role="tablist"
+        aria-label="Этапы светотехнического проектирования"
+        class="divide-y divide-ink/14 bg-alabaster lg:col-span-5 lg:border-r lg:border-ink/16"
+      >
+        {PROCESS_STAGES.map((stage, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`process-tab-${stage.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`process-panel-${stage.id}`}
+            tabindex={idx === 0 ? 0 : -1}
+            data-process-tab={stage.id}
+            class:list={[
+              'group flex w-full cursor-pointer flex-col items-start gap-2.5 p-5 text-left transition-[background-color,color] duration-200 sm:p-6',
+              idx === 0
+                ? 'bg-ink text-paper-text'
+                : 'bg-alabaster text-ink hover:bg-alabaster-muted/70',
+            ]}
+          >
+            <div class="flex w-full items-center justify-between gap-3">
+              <span
+                data-tab-index
+                class:list={[
+                  'font-mono-tech text-xs',
+                  idx === 0 ? 'text-brass' : 'text-brass-deep',
+                ]}
+              >
+                {stage.stepLabel} · {stage.duration}
+              </span>
+              <span
+                data-tab-indicator
+                aria-hidden="true"
+                class:list={[
+                  'h-1.5 w-1.5 shrink-0 transition-[background-color,opacity] duration-200',
+                  idx === 0 ? 'bg-brass opacity-100' : 'bg-ink/25 opacity-60',
+                ]}
+              ></span>
+            </div>
 
-          <div class="lg:col-span-4">
-            <h3 class="font-display text-[clamp(1.4rem,2vw,1.85rem)] leading-[1.2] font-normal text-ink">
+            <span class="font-display text-xl leading-[1.2] font-normal sm:text-2xl">
               {stage.title}
-            </h3>
-            <p class="font-mono-tech mt-3 text-xs leading-relaxed text-brass-deep">
-              {stage.parameters}
-            </p>
-          </div>
+            </span>
 
-          <div class="flex flex-col justify-between gap-5 lg:col-span-6">
-            <p class="max-w-[62ch] text-base leading-[1.65] text-ink-muted">
-              {stage.description}
-            </p>
-            <div class="border-t border-ink/12 pt-3.5 text-sm text-ink">
-              <span class="font-medium text-ink">Выходной документ:</span>{' '}
-              <span class="text-ink-muted">{stage.deliverable}</span>
+            <span
+              data-tab-deliverable
+              class:list={[
+                'text-xs leading-relaxed',
+                idx === 0 ? 'text-paper-muted' : 'text-ink-muted',
+              ]}
+            >
+              Артефакт: {stage.deliverable}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Right Live Deliverable Preview Workspace -->
+      <div class="bg-graphite p-5 text-paper-text sm:p-8 lg:col-span-7 lg:p-9">
+        {PROCESS_STAGES.map((stage, idx) => (
+          <div
+            role="tabpanel"
+            id={`process-panel-${stage.id}`}
+            aria-labelledby={`process-tab-${stage.id}`}
+            data-process-panel={stage.id}
+            hidden={idx !== 0}
+            class="flex h-full flex-col justify-between gap-6"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-paper-text/14 pb-4">
+                <span translate="no" class="font-mono-tech text-xs text-brass">
+                  {stage.artifactCode}
+                </span>
+                <span class="font-mono-tech text-xs text-paper-muted">
+                  {stage.parameters}
+                </span>
+              </div>
+
+              <h3 class="mt-5 font-display text-2xl font-normal text-paper-text sm:text-[1.75rem]">
+                {stage.artifactTitle}
+              </h3>
+              <p class="mt-3 max-w-[60ch] text-sm leading-[1.65] text-paper-muted sm:text-[15px]">
+                {stage.summary}
+              </p>
+
+              <!-- Interactive Live Deliverable Visual Artifact per Stage -->
+              {stage.id === 'concept' && (
+                <div class="mt-6 overflow-x-auto border border-paper-text/14 bg-graphite-elevated">
+                  <table class="w-full min-w-[480px] border-collapse text-left text-xs">
+                    <thead class="border-b border-paper-text/14 text-paper-muted">
+                      <tr>
+                        <th class="px-3.5 py-2.5 font-medium">Сценарий DALI-2</th>
+                        <th class="px-3.5 py-2.5 font-medium">CCT</th>
+                        <th class="px-3.5 py-2.5 font-medium">Столы (10°)</th>
+                        <th class="px-3.5 py-2.5 font-medium">Своды (15°)</th>
+                        <th class="px-3.5 py-2.5 text-right font-medium">Расход</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-paper-text/10 font-mono-tech">
+                      <tr>
+                        <td class="px-3.5 py-2.5 font-sans text-paper-text">Уборка / подготовка</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">4000 K</td>
+                        <td class="px-3.5 py-2.5 text-paper-muted">100% (310 лк)</td>
+                        <td class="px-3.5 py-2.5 text-paper-muted">80%</td>
+                        <td class="px-3.5 py-2.5 text-right text-paper-text">100%</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3.5 py-2.5 font-sans text-paper-text">Дневная посадка</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">3200 K</td>
+                        <td class="px-3.5 py-2.5 text-paper-muted">65% (165 лк)</td>
+                        <td class="px-3.5 py-2.5 text-paper-muted">45%</td>
+                        <td class="px-3.5 py-2.5 text-right text-paper-text">62%</td>
+                      </tr>
+                      <tr class="bg-graphite-panel">
+                        <td class="px-3.5 py-2.5 font-sans font-medium text-brass">Вечерний сервис</td>
+                        <td class="px-3.5 py-2.5 text-brass">2700 K</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">55% (118 лк)</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">35%</td>
+                        <td class="px-3.5 py-2.5 text-right text-brass">48%</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3.5 py-2.5 font-sans text-paper-text">Поздний бар / драма</td>
+                        <td class="px-3.5 py-2.5 text-brass">2400 K</td>
+                        <td class="px-3.5 py-2.5 text-paper-muted">30% (45 лк)</td>
+                        <td class="px-3.5 py-2.5 text-paper-muted">12%</td>
+                        <td class="px-3.5 py-2.5 text-right text-brass">26%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {stage.id === 'dialux' && (
+                <div class="mt-6 border border-paper-text/14 bg-graphite-elevated p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono-tech text-[11px] text-paper-muted">
+                    <span translate="no" class="text-brass">DIALux evo 13 · План расчётной плоскости h = 0.75 м</span>
+                    <div class="flex items-center gap-2">
+                      <span>10 лк</span>
+                      <span class="h-2 w-24 bg-gradient-to-r from-[#1E3A8A] via-[#10B981] to-[#F59E0B]"></span>
+                      <span>150 лк</span>
+                    </div>
+                  </div>
+                  <svg viewBox="0 0 520 180" class="h-44 w-full border border-paper-text/10 bg-[#0C1222]" fill="none" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="procLuxHot" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.82" />
+                        <stop offset="48%" stop-color="#10B981" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <g stroke="#F4F1EA" stroke-opacity="0.1" stroke-width="0.7">
+                      <line x1="65" y1="0" x2="65" y2="180" />
+                      <line x1="130" y1="0" x2="130" y2="180" />
+                      <line x1="195" y1="0" x2="195" y2="180" />
+                      <line x1="260" y1="0" x2="260" y2="180" />
+                      <line x1="325" y1="0" x2="325" y2="180" />
+                      <line x1="390" y1="0" x2="390" y2="180" />
+                      <line x1="455" y1="0" x2="455" y2="180" />
+                      <line x1="0" y1="45" x2="520" y2="45" />
+                      <line x1="0" y1="90" x2="520" y2="90" />
+                      <line x1="0" y1="135" x2="520" y2="135" />
+                    </g>
+                    <circle cx="112" cy="90" r="64" fill="url(#procLuxHot)" />
+                    <circle cx="260" cy="90" r="68" fill="url(#procLuxHot)" />
+                    <circle cx="408" cy="90" r="64" fill="url(#procLuxHot)" />
+                    <circle cx="112" cy="90" r="32" stroke="#FBBF24" stroke-dasharray="3 2" stroke-width="1" />
+                    <circle cx="260" cy="90" r="36" stroke="#FBBF24" stroke-dasharray="3 2" stroke-width="1" />
+                    <circle cx="408" cy="90" r="32" stroke="#FBBF24" stroke-dasharray="3 2" stroke-width="1" />
+                    <text x="90" y="94" fill="#F4F1EA" font-family="monospace" font-size="11">118 лк</text>
+                    <text x="238" y="94" fill="#F4F1EA" font-family="monospace" font-size="11">124 лк</text>
+                    <text x="386" y="94" fill="#F4F1EA" font-family="monospace" font-size="11">115 лк</text>
+                    <text x="166" y="158" fill="#93C5FD" font-family="monospace" font-size="10">Проход: 24 лк · UGR 10.4</text>
+                  </svg>
+                </div>
+              )}
+
+              {stage.id === 'spec' && (
+                <div class="mt-6 overflow-x-auto border border-paper-text/14 bg-graphite-elevated">
+                  <table class="w-full min-w-[490px] border-collapse text-left text-xs">
+                    <thead class="border-b border-paper-text/14 text-paper-muted">
+                      <tr>
+                        <th class="px-3.5 py-2.5 font-medium">Код</th>
+                        <th class="px-3.5 py-2.5 font-medium">Прибор / оптика</th>
+                        <th class="px-3.5 py-2.5 font-medium">КСС</th>
+                        <th class="px-3.5 py-2.5 font-medium">CRI / R9</th>
+                        <th class="px-3.5 py-2.5 text-right font-medium">Ниша / блок</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-paper-text/10 font-mono-tech">
+                      <tr>
+                        <td class="px-3.5 py-2.5 text-brass">SP-01</td>
+                        <td class="px-3.5 py-2.5 font-sans text-paper-text">Встраиваемый dark-light + соты</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">15°</td>
+                        <td class="px-3.5 py-2.5 text-brass">98 / 94</td>
+                        <td class="px-3.5 py-2.5 text-right text-paper-muted">h = 85 мм · DALI-2</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3.5 py-2.5 text-brass">GR-02</td>
+                        <td class="px-3.5 py-2.5 font-sans text-paper-text">Асимметричный грейзер стен</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">15°×45°</td>
+                        <td class="px-3.5 py-2.5 text-brass">97 / 92</td>
+                        <td class="px-3.5 py-2.5 text-right text-paper-muted">паз 38 мм · 24V</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3.5 py-2.5 text-brass">TR-03</td>
+                        <td class="px-3.5 py-2.5 font-sans text-paper-text">Микро-спот на латунной тяге</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">10°</td>
+                        <td class="px-3.5 py-2.5 text-brass">98 / 96</td>
+                        <td class="px-3.5 py-2.5 text-right text-paper-muted">вынос в щит · DT8</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3.5 py-2.5 text-brass">NP-04</td>
+                        <td class="px-3.5 py-2.5 font-sans text-paper-text">Ночной контур в плинтусе</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">36°</td>
+                        <td class="px-3.5 py-2.5 text-paper-text">95 / 88</td>
+                        <td class="px-3.5 py-2.5 text-right text-paper-muted">PIR-датчик · 1 лк</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {stage.id === 'aiming' && (
+                <div class="mt-6 space-y-2.5 border border-paper-text/14 bg-graphite-elevated p-4 text-xs">
+                  <div class="flex items-center justify-between gap-3 border-b border-paper-text/10 pb-2.5">
+                    <span class="text-paper-text">01. Юстировка 44 поворотных спотов 10° строго по центрам столов</span>
+                    <span class="font-mono-tech shrink-0 text-brass">±2 см · OK</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 border-b border-paper-text/10 pb-2.5">
+                    <span class="text-paper-text">02. Проверка коэффициента пульсации на диммировании 1–100%</span>
+                    <span class="font-mono-tech shrink-0 text-brass">0.4% (&lt; 1%)</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 border-b border-paper-text/10 pb-2.5">
+                    <span class="text-paper-text">03. Замер индекса цветопередачи спектрометром на отделке</span>
+                    <span class="font-mono-tech shrink-0 text-brass">Ra 98.1 · R9 94</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-paper-text">04. Запись 4 суточных сцен на настенные панели DALI-2 / KNX</span>
+                    <span class="font-mono-tech shrink-0 text-brass">Сдано</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-paper-text/14 pt-4 text-xs">
+              <span class="text-paper-muted">
+                Выходной документ этапа: <strong class="font-medium text-paper-text">{stage.deliverable}</strong>
+              </span>
+              <a
+                href="#audit"
+                class="font-mono-tech text-brass underline decoration-brass/40 underline-offset-4 transition-[color] duration-200 hover:text-paper-text"
+              >
+                Запросить пример PDF
+              </a>
             </div>
           </div>
-        </li>
-      ))}
-    </ol>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-process-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-process-panel]'));
+
+  const activateStage = (targetTab: HTMLButtonElement, moveFocus = false) => {
+    const id = targetTab.dataset.processTab;
+    if (!id) return;
+
+    tabs.forEach((tab) => {
+      const selected = tab === targetTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+
+      const idxEl = tab.querySelector<HTMLElement>('[data-tab-index]');
+      const dotEl = tab.querySelector<HTMLElement>('[data-tab-indicator]');
+      const delivEl = tab.querySelector<HTMLElement>('[data-tab-deliverable]');
+
+      if (selected) {
+        tab.classList.add('bg-ink', 'text-paper-text');
+        tab.classList.remove('bg-alabaster', 'text-ink', 'hover:bg-alabaster-muted/70');
+        idxEl?.classList.add('text-brass');
+        idxEl?.classList.remove('text-brass-deep');
+        dotEl?.classList.add('bg-brass', 'opacity-100');
+        dotEl?.classList.remove('bg-ink/25', 'opacity-60');
+        delivEl?.classList.add('text-paper-muted');
+        delivEl?.classList.remove('text-ink-muted');
+      } else {
+        tab.classList.remove('bg-ink', 'text-paper-text');
+        tab.classList.add('bg-alabaster', 'text-ink', 'hover:bg-alabaster-muted/70');
+        idxEl?.classList.remove('text-brass');
+        idxEl?.classList.add('text-brass-deep');
+        dotEl?.classList.remove('bg-brass', 'opacity-100');
+        dotEl?.classList.add('bg-ink/25', 'opacity-60');
+        delivEl?.classList.remove('text-paper-muted');
+        delivEl?.classList.add('text-ink-muted');
+      }
+    });
+
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.processPanel !== id;
+    });
+
+    if (moveFocus) targetTab.focus();
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateStage(tab));
+    tab.addEventListener('keydown', (event) => {
+      const current = tabs.indexOf(tab);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        activateStage(tabs[(current + 1) % tabs.length], true);
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        activateStage(tabs[(current - 1 + tabs.length) % tabs.length], true);
+      }
+    });
+  });
+</script>

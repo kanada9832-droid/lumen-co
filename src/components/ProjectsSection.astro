@@ -1,31 +1,26 @@
 ---
-import {
-  PROJECT_CASES,
-  unsplashSrcSet,
-  unsplashUrl,
-} from '../data/lightingData';
-
-const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { Image } from 'astro:assets';
+import { PROJECT_CASES } from '../data/lightingData';
 ---
 
 <section
   id="projects"
   aria-labelledby="projects-heading"
-  class="scroll-mt-20 border-t border-paper-text/12 bg-graphite py-20 sm:py-28"
+  class="scroll-mt-18 border-t border-paper-text/12 bg-graphite py-18 sm:py-24"
 >
   <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-    <div class="grid grid-cols-1 gap-6 pb-14 lg:grid-cols-12 lg:items-end lg:pb-20">
+    <div class="grid grid-cols-1 gap-5 pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
       <div class="lg:col-span-7">
         <h2
           id="projects-heading"
-          class="font-display text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.08] font-normal tracking-[-0.02em] text-paper-text"
+          class="font-display text-[clamp(1.95rem,3.4vw,3.15rem)] leading-[1.08] font-normal tracking-[-0.02em] text-paper-text"
         >
           Избранные проекты
         </h2>
       </div>
       <div class="lg:col-span-5">
         <p class="max-w-[46ch] text-base leading-[1.6] text-paper-muted">
-          Три реализованных кейса с расчётом светораспределения, ограничением слепящего дискомфорта и замером реального снижения энергопотребления.
+          Сравните реальное состояние света с помощью интерактивной шторки, переключитесь в фотометрическую карту <span translate="no">DIALux</span> и откройте полную ведомость оптики по каждому объекту.
         </p>
       </div>
     </div>
@@ -33,82 +28,213 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="divide-y divide-paper-text/14 border-t border-b border-paper-text/14">
       {PROJECT_CASES.map((item, index) => (
         <article
-          class="grid grid-cols-1 gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20"
+          class="grid grid-cols-1 gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-18"
           data-case-article={item.id}
         >
-          <!-- Visual Before / After Optical Stage -->
-          <div class:list={['lg:col-span-7', index % 2 === 1 ? 'lg:order-2' : 'lg:order-1']}>
+          <!-- Interactive Real Before/After Drag Curtain + DIALux Heatmap Stage -->
+          <div class:list={['min-w-0 lg:col-span-7', index % 2 === 1 ? 'lg:order-2' : 'lg:order-1']}>
             <figure
-              class="case-stage border border-paper-text/14 bg-graphite-elevated"
-              data-case-stage={item.id}
-              data-stage="after"
+              class="ba-stage border border-paper-text/15 bg-graphite-elevated"
+              data-ba-stage={item.id}
+              data-view="split"
             >
-              <div class="relative aspect-[4/3] w-full overflow-hidden bg-graphite sm:aspect-[3/2]">
-                <img
-                  src={unsplashUrl(item.photoId, 1400)}
-                  srcset={unsplashSrcSet(item.photoId)}
-                  sizes="(max-width: 1024px) 100vw, 56vw"
+              <div
+                class="relative aspect-[3/2] w-full overflow-hidden bg-graphite cursor-ew-resize"
+                data-ba-viewport={item.id}
+              >
+                <!-- Base Layer: AFTER Architectural Lighting Design (.webp via Astro Image) -->
+                <Image
+                  src={item.afterImage}
                   alt={item.photoAlt}
-                  width="1400"
-                  height="933"
+                  format="webp"
+                  widths={[640, 960, 1248]}
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  quality={84}
                   loading="lazy"
                   decoding="async"
-                  data-fallback={`${basePath}${item.fallbackSrc}`}
-                  class="case-photo h-full w-full object-cover"
+                  draggable="false"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 />
 
-                <!-- Optical layers for Before vs After lighting comparison -->
-                <div class="case-before-layer pointer-events-none absolute inset-0" aria-hidden="true"></div>
-                <div class="case-after-layer pointer-events-none absolute inset-0" aria-hidden="true"></div>
+                <!-- Clipped Top Layer: BEFORE Generic Commercial Lighting (.webp via Astro Image) -->
+                <div class="ba-before-clip pointer-events-none absolute inset-0">
+                  <Image
+                    src={item.beforeImage}
+                    alt={`${item.title} — базовое освещение до светотехнического проекта`}
+                    format="webp"
+                    widths={[640, 960, 1248]}
+                    sizes="(max-width: 1024px) 100vw, 56vw"
+                    quality={84}
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
 
-                <!-- On-stage photometric diagnostic caption -->
-                <div class="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5">
-                  <div class="relative min-h-[68px]">
-                    <div class="case-diag-after absolute inset-x-0 bottom-0 border border-brass/35 bg-graphite/86 px-3.5 py-2.5 backdrop-blur-sm">
-                      <p class="font-mono-tech text-xs text-brass">{item.afterMetrics}</p>
-                      <p class="mt-1 text-xs leading-snug text-paper-text/90 sm:text-sm">
-                        {item.afterSummary}
-                      </p>
+                <!-- 3rd Engineering Layer: DIALux evo False-Color Iso-Lux Photometric Overlay -->
+                <div class="ba-dialux-overlay absolute inset-0 bg-[#0B1020]/58 backdrop-blur-[1px]" aria-hidden="true">
+                  <svg viewBox="0 0 100 66.6" preserveAspectRatio="none" class="h-full w-full">
+                    <defs>
+                      <radialGradient id={`lux-hot-${item.id}`} cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.72" />
+                        <stop offset="42%" stop-color="#10B981" stop-opacity="0.46" />
+                        <stop offset="78%" stop-color="#2563EB" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id={`lux-mid-${item.id}`} cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#34D399" stop-opacity="0.52" />
+                        <stop offset="55%" stop-color="#2563EB" stop-opacity="0.3" />
+                        <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+
+                    <!-- Architectural photometric measurement grid -->
+                    <g stroke="#F4F1EA" stroke-opacity="0.14" stroke-width="0.16">
+                      <line x1="20" y1="0" x2="20" y2="66.6" />
+                      <line x1="40" y1="0" x2="40" y2="66.6" />
+                      <line x1="60" y1="0" x2="60" y2="66.6" />
+                      <line x1="80" y1="0" x2="80" y2="66.6" />
+                      <line x1="0" y1="16.6" x2="100" y2="16.6" />
+                      <line x1="0" y1="33.3" x2="100" y2="33.3" />
+                      <line x1="0" y1="50" x2="100" y2="50" />
+                    </g>
+
+                    <!-- False-color illuminance zones + iso-lux contours -->
+                    {item.dialuxPoints.map((pt) => {
+                      const cy = (pt.y / 100) * 66.6;
+                      return (
+                        <g>
+                          <ellipse
+                            cx={pt.x}
+                            cy={cy}
+                            rx={pt.hot ? 20 : 14}
+                            ry={pt.hot ? 13 : 9.5}
+                            fill={`url(#${pt.hot ? 'lux-hot-' : 'lux-mid-'}${item.id})`}
+                          />
+                          <ellipse
+                            cx={pt.x}
+                            cy={cy}
+                            rx={pt.hot ? 12 : 8}
+                            ry={pt.hot ? 7.5 : 5.2}
+                            fill="none"
+                            stroke={pt.hot ? '#FBBF24' : '#60A5FA'}
+                            stroke-opacity="0.72"
+                            stroke-width="0.24"
+                            stroke-dasharray="0.9 0.7"
+                          />
+                        </g>
+                      );
+                    })}
+                  </svg>
+
+                  <!-- Crisp Lux Measurement Callout Pins -->
+                  {item.dialuxPoints.map((pt) => (
+                    <div
+                      class="absolute -translate-x-1/2 -translate-y-1/2 border border-paper-text/30 bg-graphite/88 px-2 py-1 font-mono-tech text-[11px] leading-tight text-paper-text shadow-sm"
+                      style={`left: ${pt.x}%; top: ${pt.y}%;`}
+                    >
+                      <span class={pt.hot ? 'text-brass font-medium' : 'text-[#93C5FD]'}>{pt.lux}</span>
+                      <span class="ml-1 hidden text-paper-muted sm:inline">{pt.zone}</span>
                     </div>
-                    <div class="case-diag-before absolute inset-x-0 bottom-0 border border-paper-text/28 bg-graphite/88 px-3.5 py-2.5 backdrop-blur-sm">
-                      <p class="font-mono-tech text-xs text-paper-text/80">{item.beforeMetrics}</p>
-                      <p class="mt-1 text-xs leading-snug text-paper-muted sm:text-sm">
-                        {item.beforeSummary}
-                      </p>
+                  ))}
+
+                  <!-- DIALux False-Color Scale Bar -->
+                  <div class="absolute inset-x-3 top-3 flex items-center justify-between gap-3 border border-paper-text/20 bg-graphite/88 px-3 py-1.5 font-mono-tech text-[11px] text-paper-text">
+                    <span translate="no" class="text-brass">DIALux evo · False-Color (лк)</span>
+                    <div class="hidden items-center gap-2 sm:flex">
+                      <span>5</span>
+                      <span class="h-2 w-28 bg-gradient-to-r from-[#1E3A8A] via-[#10B981] to-[#F59E0B]"></span>
+                      <span>150+ лк</span>
                     </div>
                   </div>
                 </div>
+
+                <!-- Corner Stage Labels (visible in split mode) -->
+                <div
+                  class="pointer-events-none absolute top-3 left-3 border border-paper-text/22 bg-graphite/84 px-2.5 py-1 font-mono-tech text-[11px] text-paper-text/90 backdrop-blur-sm transition-[opacity] duration-200"
+                  data-ba-badge-before={item.id}
+                >
+                  До: базовый свет
+                </div>
+                <div
+                  class="pointer-events-none absolute top-3 right-3 border border-brass/50 bg-graphite/84 px-2.5 py-1 font-mono-tech text-[11px] text-brass backdrop-blur-sm transition-[opacity] duration-200"
+                  data-ba-badge-after={item.id}
+                >
+                  После: LUMEN &amp; CO
+                </div>
+
+                <!-- Interactive Draggable Curtain Divider & Accessible Slider Handle -->
+                <div class="ba-divider absolute inset-y-0 z-10 w-px bg-paper-text/85">
+                  <button
+                    type="button"
+                    role="slider"
+                    aria-label={`Шторка сравнения «До и После» для проекта ${item.title}. Используйте стрелки влево и вправо`}
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="52"
+                    data-ba-handle={item.id}
+                    class="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center border border-brass bg-graphite/95 text-paper-text shadow-md transition-[background-color,color,transform] duration-150 hover:bg-alabaster hover:text-ink"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Bottom Technical Status Strip -->
+                <div class="pointer-events-none absolute inset-x-3 bottom-3 z-10">
+                  <p
+                    class="inline-block border border-paper-text/16 bg-graphite/86 px-3 py-1.5 font-mono-tech text-[11px] leading-snug text-paper-text/90 backdrop-blur-sm sm:text-xs"
+                    data-ba-caption={item.id}
+                    data-caption-split={`${item.beforeCaption}  |  ${item.afterCaption}`}
+                    data-caption-after={item.afterCaption}
+                    data-caption-dialux={item.dialuxCaption}
+                  >
+                    {item.afterCaption}
+                  </p>
+                </div>
               </div>
 
-              <!-- Before / After Switcher Bar -->
-              <figcaption class="flex flex-col gap-3 border-t border-paper-text/14 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
+              <!-- 3-Mode Engineering View Bar -->
+              <figcaption class="flex flex-col gap-3 border-t border-paper-text/14 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
                 <span class="text-xs text-paper-muted">
-                  Сравнение оптического сценария
+                  Потяните шторку или включите карту люксов
                 </span>
                 <div
                   role="radiogroup"
-                  aria-label={`Переключатель До и После для проекта ${item.title}`}
-                  class="grid grid-cols-2 border border-paper-text/18 bg-graphite p-0.5"
+                  aria-label={`Режим визуализации проекта ${item.title}`}
+                  class="grid grid-cols-3 border border-paper-text/18 bg-graphite p-0.5"
                 >
                   <button
                     type="button"
                     role="radio"
-                    aria-checked="false"
-                    data-case-toggle="before"
+                    aria-checked="true"
+                    data-case-view="split"
                     data-case-target={item.id}
-                    class="min-h-[40px] cursor-pointer px-3 text-xs font-medium text-paper-muted transition-[background-color,color] duration-200 hover:text-paper-text sm:px-4"
+                    class="min-h-[40px] cursor-pointer whitespace-nowrap bg-alabaster px-2 text-xs font-medium text-ink transition-[background-color,color] duration-200 sm:px-3"
                   >
-                    До светодизайна
+                    <span class="hidden sm:inline">Шторка </span>До/После
                   </button>
                   <button
                     type="button"
                     role="radio"
-                    aria-checked="true"
-                    data-case-toggle="after"
+                    aria-checked="false"
+                    data-case-view="after"
                     data-case-target={item.id}
-                    class="min-h-[40px] cursor-pointer bg-brass px-3 text-xs font-medium text-ink transition-[background-color,color] duration-200 sm:px-4"
+                    class="min-h-[40px] cursor-pointer whitespace-nowrap px-2 text-xs font-medium text-paper-muted transition-[background-color,color] duration-200 hover:text-paper-text sm:px-3"
                   >
-                    После светодизайна
+                    <span class="hidden sm:inline">Финальный </span>Свет
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-case-view="dialux"
+                    data-case-target={item.id}
+                    class="min-h-[40px] cursor-pointer whitespace-nowrap px-2 text-xs font-medium text-paper-muted transition-[background-color,color] duration-200 hover:text-paper-text sm:px-3"
+                  >
+                    <span class="hidden sm:inline">Карта </span><span translate="no">DIALux</span>
                   </button>
                 </div>
               </figcaption>
@@ -116,92 +242,240 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
 
           <!-- Editorial Engineering Specification Column -->
-          <div class:list={['flex flex-col justify-between gap-7 lg:col-span-5', index % 2 === 1 ? 'lg:order-1' : 'lg:order-2']}>
+          <div class:list={['flex min-w-0 flex-col justify-between gap-6 lg:col-span-5', index % 2 === 1 ? 'lg:order-1' : 'lg:order-2']}>
             <div>
               <p class="font-mono-tech text-xs text-paper-muted">
                 {item.location} · {item.year} · {item.typology}
               </p>
-              <h3 class="mt-3 font-display text-[clamp(1.6rem,2.3vw,2.2rem)] leading-[1.15] font-normal text-paper-text">
+              <h3 class="mt-2.5 font-display text-[clamp(1.55rem,2.2vw,2.1rem)] leading-[1.16] font-normal text-paper-text">
                 {item.title}
               </h3>
 
               <!-- Key Photometric Metrics -->
-              <dl class="mt-6 grid grid-cols-2 border-t border-b border-paper-text/14 sm:grid-cols-4 lg:grid-cols-2">
-                <div class="border-r border-b border-paper-text/14 py-3.5 pr-3 sm:border-b-0 lg:border-b">
+              <dl class="mt-5 grid grid-cols-2 border-t border-b border-paper-text/14 sm:grid-cols-4 lg:grid-cols-2">
+                <div class="border-r border-b border-paper-text/14 py-3 pr-3 sm:border-b-0 lg:border-b">
                   <dt class="text-xs text-paper-muted">Площадь</dt>
                   <dd class="font-mono-tech mt-1 text-base font-medium text-paper-text">{item.area}</dd>
                 </div>
-                <div class="border-b border-paper-text/14 py-3.5 pl-3 sm:border-r sm:border-b-0 sm:pr-3 lg:border-r-0 lg:border-b lg:pr-0">
+                <div class="border-b border-paper-text/14 py-3 pl-3 sm:border-r sm:border-b-0 sm:pr-3 lg:border-r-0 lg:border-b lg:pr-0">
                   <dt class="text-xs text-paper-muted">Группы света</dt>
                   <dd class="font-mono-tech mt-1 text-base font-medium text-paper-text">{item.groups}</dd>
                 </div>
-                <div class="border-r border-paper-text/14 py-3.5 pr-3 sm:pl-3 lg:pl-0">
+                <div class="border-r border-paper-text/14 py-3 pr-3 sm:pl-3 lg:pl-0">
                   <dt class="text-xs text-paper-muted">Цветопередача</dt>
-                  <dd class="font-mono-tech mt-1 text-base font-medium text-brass">{item.cri}</dd>
+                  <dd translate="no" class="font-mono-tech mt-1 text-base font-medium text-brass">{item.cri}</dd>
                 </div>
-                <div class="py-3.5 pl-3">
+                <div class="py-3 pl-3">
                   <dt class="text-xs text-paper-muted">Экономия энергии</dt>
                   <dd class="font-mono-tech mt-1 text-base font-medium text-brass">{item.energySaving}</dd>
                 </div>
               </dl>
 
-              <!-- Task & Engineering Solution -->
-              <div class="mt-6 space-y-4 text-sm leading-[1.65] text-paper-muted sm:text-base">
-                <div>
+              <!-- Task & Optical Solution -->
+              <div class="mt-5 space-y-3.5 text-sm leading-[1.65] text-paper-muted sm:text-[15px]">
+                <p>
                   <span class="font-medium text-paper-text">Задача.</span> {item.task}
-                </div>
-                <div>
+                </p>
+                <p>
                   <span class="font-medium text-paper-text">Решение.</span> {item.solution}
-                </div>
+                </p>
               </div>
             </div>
 
-            <!-- Inline Technical Photometric Schematic -->
-            <div class="border border-paper-text/14 bg-graphite-elevated p-4">
-              <p class="font-mono-tech text-xs text-paper-muted">{item.schemeTitle}</p>
-              {item.schemeType === 'restaurant' && (
-                <svg viewBox="0 0 420 120" class="mt-3 h-24 w-full" fill="none" aria-hidden="true">
-                  <path d="M24 98V52C24 22 78 12 132 12C186 12 210 26 210 52C210 26 234 12 288 12C342 12 396 22 396 52V98" stroke="#F4F1EA" stroke-opacity="0.28" stroke-width="1.2"/>
-                  <line x1="16" y1="98" x2="404" y2="98" stroke="#F4F1EA" stroke-opacity="0.35"/>
-                  <line x1="132" y1="12" x2="132" y2="34" stroke="#D4A359" stroke-width="1.4"/>
-                  <line x1="288" y1="12" x2="288" y2="34" stroke="#D4A359" stroke-width="1.4"/>
-                  <path d="M132 34L162 98H102L132 34Z" fill="#D4A359" fill-opacity="0.22"/>
-                  <path d="M288 34L318 98H258L288 34Z" fill="#D4A359" fill-opacity="0.22"/>
-                  <path d="M36 96L24 38L52 96H36Z" fill="#D4A359" fill-opacity="0.18"/>
-                  <rect x="108" y="80" width="48" height="4" fill="#D4A359"/>
-                  <rect x="264" y="80" width="48" height="4" fill="#D4A359"/>
-                  <text x="104" y="114" fill="#B6B0A2" font-family="monospace" font-size="9">10° · 115 лк</text>
-                  <text x="260" y="114" fill="#B6B0A2" font-family="monospace" font-size="9">UGR &lt; 11</text>
-                  <text x="24" y="114" fill="#D4A359" font-family="monospace" font-size="9">15° свод</text>
-                </svg>
-              )}
-              {item.schemeType === 'villa' && (
-                <svg viewBox="0 0 420 120" class="mt-3 h-24 w-full" fill="none" aria-hidden="true">
-                  <rect x="20" y="16" width="236" height="82" stroke="#F4F1EA" stroke-opacity="0.26" stroke-width="1.2"/>
-                  <line x1="256" y1="16" x2="256" y2="98" stroke="#D4A359" stroke-width="1.5" stroke-dasharray="4 3"/>
-                  <line x1="16" y1="98" x2="404" y2="98" stroke="#F4F1EA" stroke-opacity="0.35"/>
-                  <path d="M110 18L142 98H78L110 18Z" fill="#D4A359" fill-opacity="0.2"/>
-                  <path d="M214 18L240 98H188L214 18Z" fill="#D4A359" fill-opacity="0.16"/>
-                  <path d="M338 98L302 22H374L338 98Z" fill="#D4A359" fill-opacity="0.24"/>
-                  <line x1="338" y1="98" x2="338" y2="26" stroke="#F4F1EA" stroke-opacity="0.3"/>
-                  <text x="28" y="114" fill="#B6B0A2" font-family="monospace" font-size="9">Бетонная плита + паз dark-light</text>
-                  <text x="262" y="114" fill="#D4A359" font-family="monospace" font-size="9">Витраж 4.6м · 2700K лес</text>
-                </svg>
-              )}
-              {item.schemeType === 'hotel' && (
-                <svg viewBox="0 0 420 120" class="mt-3 h-24 w-full" fill="none" aria-hidden="true">
-                  <rect x="24" y="18" width="372" height="80" stroke="#F4F1EA" stroke-opacity="0.26" stroke-width="1.2"/>
-                  <rect x="112" y="64" width="196" height="34" fill="#23201B" stroke="#F4F1EA" stroke-opacity="0.22"/>
-                  <line x1="112" y1="54" x2="308" y2="54" stroke="#D4A359" stroke-width="2"/>
-                  <path d="M112 54L308 54L324 20H96L112 54Z" fill="#D4A359" fill-opacity="0.16"/>
-                  <path d="M136 54L154 88H118L136 54Z" fill="#D4A359" fill-opacity="0.24"/>
-                  <rect x="26" y="92" width="368" height="5" fill="#D4A359" fill-opacity="0.45"/>
-                  <text x="26" y="114" fill="#D4A359" font-family="monospace" font-size="9">Ночной контур 1 лк</text>
-                  <text x="180" y="114" fill="#B6B0A2" font-family="monospace" font-size="9">Чтение 18° · Сцены DALI-2</text>
-                </svg>
-              )}
+            <!-- Strengthened Inline SVG Cross-Section Synchronized with DIALux Mode + Show Receipts Trigger -->
+            <div class="space-y-3">
+              <div
+                class="border border-paper-text/14 bg-graphite-elevated p-4 transition-[border-color] duration-200"
+                data-case-scheme={item.id}
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-mono-tech text-[11px] text-paper-muted">{item.schemeTitle}</p>
+                  <span
+                    data-scheme-sync={item.id}
+                    class="hidden shrink-0 font-mono-tech text-[10px] text-brass"
+                  >
+                    DIALux SYNC
+                  </span>
+                </div>
+
+                {item.schemeType === 'restaurant' && (
+                  <svg viewBox="0 0 420 124" class="mt-2.5 h-24 w-full" fill="none" aria-hidden="true">
+                    <path d="M24 98V52C24 22 78 12 132 12C186 12 210 26 210 52C210 26 234 12 288 12C342 12 396 22 396 52V98" stroke="#F4F1EA" stroke-opacity="0.3" stroke-width="1.2" />
+                    <line x1="16" y1="98" x2="404" y2="98" stroke="#F4F1EA" stroke-opacity="0.35" />
+                    <line x1="68" y1="34" x2="352" y2="34" stroke="#D4A359" stroke-opacity="0.7" stroke-width="1" />
+                    <line x1="132" y1="12" x2="132" y2="34" stroke="#D4A359" stroke-width="1.3" />
+                    <line x1="288" y1="12" x2="288" y2="34" stroke="#D4A359" stroke-width="1.3" />
+                    <path d="M132 34L162 98H102L132 34Z" fill="#D4A359" fill-opacity="0.24" />
+                    <path d="M288 34L318 98H258L288 34Z" fill="#D4A359" fill-opacity="0.24" />
+                    <path d="M36 96L24 38L52 96H36Z" fill="#D4A359" fill-opacity="0.2" />
+                    <path d="M384 96L396 38L368 96H384Z" fill="#D4A359" fill-opacity="0.2" />
+                    <rect x="106" y="79" width="52" height="4" fill="#F4F1EA" fill-opacity="0.82" />
+                    <rect x="262" y="79" width="52" height="4" fill="#F4F1EA" fill-opacity="0.82" />
+                    <circle cx="132" cy="79" r="2.2" fill="#D4A359" />
+                    <circle cx="288" cy="79" r="2.2" fill="#D4A359" />
+                    <text x="98" y="116" fill="#D4A359" font-family="monospace" font-size="9">10° · 118 лк</text>
+                    <text x="190" y="116" fill="#B6B0A2" font-family="monospace" font-size="9">24 лк</text>
+                    <text x="256" y="116" fill="#D4A359" font-family="monospace" font-size="9">10° · UGR 10.4</text>
+                    <text x="18" y="116" fill="#B6B0A2" font-family="monospace" font-size="9">15° свод</text>
+                  </svg>
+                )}
+
+                {item.schemeType === 'villa' && (
+                  <svg viewBox="0 0 420 124" class="mt-2.5 h-24 w-full" fill="none" aria-hidden="true">
+                    <rect x="20" y="16" width="236" height="82" stroke="#F4F1EA" stroke-opacity="0.28" stroke-width="1.2" />
+                    <line x1="256" y1="16" x2="256" y2="98" stroke="#D4A359" stroke-width="1.5" stroke-dasharray="4 3" />
+                    <line x1="16" y1="98" x2="404" y2="98" stroke="#F4F1EA" stroke-opacity="0.35" />
+                    <rect x="38" y="16" width="18" height="3" fill="#D4A359" />
+                    <rect x="148" y="16" width="24" height="3" fill="#D4A359" />
+                    <path d="M46 19L68 98H22L46 19Z" fill="#D4A359" fill-opacity="0.22" />
+                    <path d="M160 19L196 98H124L160 19Z" fill="#D4A359" fill-opacity="0.2" />
+                    <path d="M338 98L302 20H374L338 98Z" fill="#D4A359" fill-opacity="0.26" />
+                    <line x1="338" y1="98" x2="338" y2="24" stroke="#F4F1EA" stroke-opacity="0.35" stroke-width="1.4" />
+                    <text x="22" y="116" fill="#D4A359" font-family="monospace" font-size="9">15° бетон 64 лк</text>
+                    <text x="132" y="116" fill="#B6B0A2" font-family="monospace" font-size="9">24° · 92 лк</text>
+                    <text x="260" y="116" fill="#D4A359" font-family="monospace" font-size="9">Витраж 4.6м · 38 лк сосны</text>
+                  </svg>
+                )}
+
+                {item.schemeType === 'hotel' && (
+                  <svg viewBox="0 0 420 124" class="mt-2.5 h-24 w-full" fill="none" aria-hidden="true">
+                    <rect x="24" y="18" width="372" height="80" stroke="#F4F1EA" stroke-opacity="0.28" stroke-width="1.2" />
+                    <rect x="112" y="64" width="196" height="34" fill="#23201B" stroke="#F4F1EA" stroke-opacity="0.24" />
+                    <line x1="112" y1="48" x2="308" y2="48" stroke="#D4A359" stroke-width="1.6" />
+                    <path d="M112 48L308 48L326 18H94L112 48Z" fill="#D4A359" fill-opacity="0.18" />
+                    <path d="M138 50L156 84H120L138 50Z" fill="#D4A359" fill-opacity="0.28" />
+                    <path d="M282 50L300 84H264L282 50Z" fill="#D4A359" fill-opacity="0.28" />
+                    <rect x="26" y="92" width="368" height="5" fill="#D4A359" fill-opacity="0.5" />
+                    <text x="26" y="116" fill="#D4A359" font-family="monospace" font-size="9">Ночь 1.2 лк (PIR)</text>
+                    <text x="148" y="116" fill="#B6B0A2" font-family="monospace" font-size="9">Чтение 18° · 145 лк</text>
+                    <text x="292" y="116" fill="#D4A359" font-family="monospace" font-size="9">Карниз 34 лк</text>
+                  </svg>
+                )}
+              </div>
+
+              <!-- Show Receipts Button (Opens Engineering Specification Dialog) -->
+              <button
+                type="button"
+                data-open-receipt={item.id}
+                class="flex min-h-[44px] w-full cursor-pointer items-center justify-between border border-paper-text/22 bg-graphite px-4 text-left text-xs font-medium text-paper-text transition-[border-color,background-color,color] duration-200 hover:border-brass hover:bg-graphite-panel sm:text-sm"
+              >
+                <span>Открыть техническую ведомость оптики и DIALux</span>
+                <span class="font-mono-tech text-xs text-brass" translate="no">
+                  {item.receipt.reportCode}
+                </span>
+              </button>
             </div>
           </div>
+
+          <!-- Native Accessible Dialog for Engineering Receipts ("Show Receipts") -->
+          <dialog
+            id={`receipt-dialog-${item.id}`}
+            class="lumen-dialog"
+            aria-labelledby={`receipt-title-${item.id}`}
+          >
+            <div class="flex items-start justify-between gap-4 border-b border-paper-text/14 p-5 sm:p-6">
+              <div>
+                <p translate="no" class="font-mono-tech text-xs text-brass">
+                  {item.receipt.reportCode} · Инженерная ведомость объекта
+                </p>
+                <h3
+                  id={`receipt-title-${item.id}`}
+                  class="mt-1.5 font-display text-2xl font-normal text-paper-text"
+                >
+                  {item.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                data-close-dialog
+                aria-label="Закрыть техническую ведомость"
+                class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-paper-text/20 text-paper-muted transition-[border-color,color] duration-200 hover:border-brass hover:text-paper-text"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 3l10 10M13 3L3 13" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="max-h-[calc(100dvh-160px)] space-y-6 overflow-y-auto p-5 overscroll-contain sm:p-6">
+              <dl class="grid grid-cols-1 gap-4 border-b border-paper-text/12 pb-5 text-sm sm:grid-cols-3">
+                <div>
+                  <dt class="text-xs text-paper-muted">Управление и протокол</dt>
+                  <dd class="mt-1 font-mono-tech text-xs leading-relaxed text-paper-text">{item.receipt.protocol}</dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-paper-muted">Энергетический баланс</dt>
+                  <dd class="mt-1 font-mono-tech text-xs leading-relaxed text-brass">{item.receipt.powerSummary}</dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-paper-muted">Контроль слепимости</dt>
+                  <dd class="mt-1 font-mono-tech text-xs leading-relaxed text-paper-text">{item.receipt.ugrSummary}</dd>
+                </div>
+              </dl>
+
+              <!-- Fixture & Optics Schedule Table -->
+              <div>
+                <h4 class="text-sm font-medium text-paper-text">
+                  Ключевая спецификация светильников и оптики
+                </h4>
+                <div class="mt-3 overflow-x-auto border border-paper-text/14">
+                  <table class="w-full min-w-[560px] border-collapse text-left text-xs">
+                    <thead class="border-b border-paper-text/14 bg-graphite text-paper-muted">
+                      <tr>
+                        <th class="px-3 py-2.5 font-medium">Поз.</th>
+                        <th class="px-3 py-2.5 font-medium">Оборудование</th>
+                        <th class="px-3 py-2.5 font-medium">Оптика (КСС)</th>
+                        <th class="px-3 py-2.5 font-medium">CCT / CRI</th>
+                        <th class="px-3 py-2.5 font-medium">Драйвер</th>
+                        <th class="px-3 py-2.5 text-right font-medium">Кол-во</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-paper-text/10">
+                      {item.receipt.fixtures.map((fx) => (
+                        <tr>
+                          <td class="px-3 py-2.5 font-mono-tech text-brass">{fx.code}</td>
+                          <td class="px-3 py-2.5 text-paper-text">{fx.name}</td>
+                          <td class="px-3 py-2.5 font-mono-tech text-paper-text">{fx.optics}</td>
+                          <td class="px-3 py-2.5 font-mono-tech text-paper-muted">{fx.cctCri}</td>
+                          <td class="px-3 py-2.5 font-mono-tech text-paper-muted">{fx.driver}</td>
+                          <td class="px-3 py-2.5 text-right font-mono-tech text-paper-text">{fx.qty}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Zone-by-Zone DIALux Photometric Check -->
+              <div>
+                <h4 class="text-sm font-medium text-paper-text">
+                  Контрольные замеры освещённости (DIALux evo → объект)
+                </h4>
+                <div class="mt-3 overflow-x-auto border border-paper-text/14">
+                  <table class="w-full min-w-[480px] border-collapse text-left text-xs">
+                    <thead class="border-b border-paper-text/14 bg-graphite text-paper-muted">
+                      <tr>
+                        <th class="px-3 py-2.5 font-medium">Функциональная зона</th>
+                        <th class="px-3 py-2.5 font-medium">Расчётная норма</th>
+                        <th class="px-3 py-2.5 font-medium">Замер на объекте</th>
+                        <th class="px-3 py-2.5 text-right font-medium">UGR</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-paper-text/10">
+                      {item.receipt.zones.map((z) => (
+                        <tr>
+                          <td class="px-3 py-2.5 text-paper-text">{z.zone}</td>
+                          <td class="px-3 py-2.5 font-mono-tech text-paper-muted">{z.targetLux}</td>
+                          <td class="px-3 py-2.5 font-mono-tech text-brass">{z.measuredLux}</td>
+                          <td class="px-3 py-2.5 text-right font-mono-tech text-paper-text">{z.ugr}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </dialog>
         </article>
       ))}
     </div>
@@ -209,36 +483,158 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 </section>
 
 <script>
-  const toggleButtons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('[data-case-toggle]')
-  );
+  const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-ba-stage]'));
 
-  const setCaseStage = (caseId: string, stage: 'before' | 'after') => {
-    const stageEl = document.querySelector<HTMLElement>(`[data-case-stage="${caseId}"]`);
-    if (!stageEl) return;
-    stageEl.dataset.stage = stage;
+  stages.forEach((stage) => {
+    const id = stage.dataset.baStage;
+    if (!id) return;
 
-    const groupButtons = toggleButtons.filter((btn) => btn.dataset.caseTarget === caseId);
-    groupButtons.forEach((btn) => {
-      const isSelected = btn.dataset.caseToggle === stage;
-      btn.setAttribute('aria-checked', String(isSelected));
-      if (isSelected) {
-        btn.classList.add('bg-brass', 'text-ink');
-        btn.classList.remove('text-paper-muted', 'hover:text-paper-text');
+    const viewport = stage.querySelector<HTMLElement>(`[data-ba-viewport="${id}"]`);
+    const handle = stage.querySelector<HTMLButtonElement>(`[data-ba-handle="${id}"]`);
+    const badgeBefore = stage.querySelector<HTMLElement>(`[data-ba-badge-before="${id}"]`);
+    const badgeAfter = stage.querySelector<HTMLElement>(`[data-ba-badge-after="${id}"]`);
+    const caption = stage.querySelector<HTMLElement>(`[data-ba-caption="${id}"]`);
+    const viewButtons = Array.from(stage.querySelectorAll<HTMLButtonElement>(`[data-case-view][data-case-target="${id}"]`));
+    const schemeBox = document.querySelector<HTMLElement>(`[data-case-scheme="${id}"]`);
+    const schemeSyncBadge = document.querySelector<HTMLElement>(`[data-scheme-sync="${id}"]`);
+
+    let currentPos = 52;
+    let isDragging = false;
+
+    const updateSplitPosition = (percent: number) => {
+      currentPos = Math.max(0, Math.min(100, Math.round(percent)));
+      stage.style.setProperty('--ba-pos', `${currentPos}%`);
+      handle?.setAttribute('aria-valuenow', String(currentPos));
+
+      if (stage.dataset.view === 'split') {
+        const edgeThreshold = viewport && viewport.clientWidth < 500 ? 38 : 22;
+        if (badgeBefore) badgeBefore.style.opacity = currentPos < edgeThreshold ? '0' : '1';
+        if (badgeAfter) badgeAfter.style.opacity = currentPos > 100 - edgeThreshold ? '0' : '1';
+      }
+    };
+
+    const setViewMode = (mode: 'split' | 'after' | 'dialux') => {
+      stage.dataset.view = mode;
+
+      viewButtons.forEach((btn) => {
+        const selected = btn.dataset.caseView === mode;
+        btn.setAttribute('aria-checked', String(selected));
+        if (selected) {
+          btn.classList.add('bg-alabaster', 'text-ink');
+          btn.classList.remove('text-paper-muted', 'hover:text-paper-text');
+        } else {
+          btn.classList.remove('bg-alabaster', 'text-ink');
+          btn.classList.add('text-paper-muted', 'hover:text-paper-text');
+        }
+      });
+
+      if (mode === 'split') {
+        stage.style.setProperty('--ba-pos', `${currentPos}%`);
+        if (badgeBefore) badgeBefore.style.opacity = currentPos < 14 ? '0' : '1';
+        if (badgeAfter) badgeAfter.style.opacity = currentPos > 86 ? '0' : '1';
+        if (caption && caption.dataset.captionAfter) caption.textContent = caption.dataset.captionAfter;
+      } else if (mode === 'after') {
+        if (badgeBefore) badgeBefore.style.opacity = '0';
+        if (badgeAfter) badgeAfter.style.opacity = '1';
+        if (caption && caption.dataset.captionAfter) caption.textContent = caption.dataset.captionAfter;
       } else {
-        btn.classList.remove('bg-brass', 'text-ink');
-        btn.classList.add('text-paper-muted', 'hover:text-paper-text');
+        if (badgeBefore) badgeBefore.style.opacity = '0';
+        if (badgeAfter) badgeAfter.style.opacity = '0';
+        if (caption && caption.dataset.captionDialux) caption.textContent = caption.dataset.captionDialux;
+      }
+
+      if (schemeBox && schemeSyncBadge) {
+        const isDialux = mode === 'dialux';
+        schemeBox.classList.toggle('border-brass', isDialux);
+        schemeBox.classList.toggle('border-paper-text/14', !isDialux);
+        schemeSyncBadge.classList.toggle('hidden', !isDialux);
+      }
+    };
+
+    const clientXToPercent = (clientX: number) => {
+      if (!viewport) return currentPos;
+      const rect = viewport.getBoundingClientRect();
+      if (!rect.width) return currentPos;
+      return ((clientX - rect.left) / rect.width) * 100;
+    };
+
+    viewport?.addEventListener('pointerdown', (event) => {
+      if (stage.dataset.view !== 'split') {
+        setViewMode('split');
+      }
+      isDragging = true;
+      viewport.setPointerCapture(event.pointerId);
+      updateSplitPosition(clientXToPercent(event.clientX));
+    });
+
+    viewport?.addEventListener('pointermove', (event) => {
+      if (!isDragging) return;
+      updateSplitPosition(clientXToPercent(event.clientX));
+    });
+
+    const stopDragging = (event: PointerEvent) => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (viewport?.hasPointerCapture(event.pointerId)) {
+        viewport.releasePointerCapture(event.pointerId);
+      }
+    };
+
+    viewport?.addEventListener('pointerup', stopDragging);
+    viewport?.addEventListener('pointercancel', stopDragging);
+
+    handle?.addEventListener('keydown', (event) => {
+      if (stage.dataset.view !== 'split') setViewMode('split');
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        updateSplitPosition(currentPos - 5);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        updateSplitPosition(currentPos + 5);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        updateSplitPosition(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        updateSplitPosition(100);
       }
     });
-  };
 
-  toggleButtons.forEach((btn) => {
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.caseView as 'split' | 'after' | 'dialux' | undefined;
+        if (mode) setViewMode(mode);
+      });
+    });
+
+    updateSplitPosition(52);
+  });
+
+  // Engineering Receipts Modal ("Show Receipts")
+  let lastTrigger: HTMLElement | null = null;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open-receipt]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.caseTarget;
-      const mode = btn.dataset.caseToggle as 'before' | 'after' | undefined;
-      if (target && mode) {
-        setCaseStage(target, mode);
+      const id = btn.dataset.openReceipt;
+      const dialog = document.getElementById(`receipt-dialog-${id}`) as HTMLDialogElement | null;
+      if (!dialog) return;
+      lastTrigger = btn;
+      dialog.showModal();
+      const goalName = (window as unknown as { __LUMEN_CONFIG__?: { integrations?: { goals?: { receiptOpened?: string } } } })
+        .__LUMEN_CONFIG__?.integrations?.goals?.receiptOpened;
+      if (goalName && typeof (window as unknown as { __LUMEN_GOAL__?: (g: string, p?: object) => void }).__LUMEN_GOAL__ === 'function') {
+        (window as unknown as { __LUMEN_GOAL__: (g: string, p?: object) => void }).__LUMEN_GOAL__(goalName, { caseId: id });
       }
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('dialog[id^="receipt-dialog-"]').forEach((dialog) => {
+    dialog.querySelector('[data-close-dialog]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      lastTrigger?.focus();
     });
   });
 </script>

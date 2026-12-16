@@ -1,0 +1,180 @@
+---
+import { SITE_CONFIG } from '../data/siteConfig';
+---
+
+<!-- Accessible 152-FZ Privacy Policy Modal -->
+<dialog
+  id="privacy-policy-dialog"
+  class="lumen-dialog"
+  aria-labelledby="privacy-dialog-title"
+>
+  <div class="flex items-start justify-between gap-4 border-b border-paper-text/14 p-5 sm:p-6">
+    <div>
+      <p class="font-mono-tech text-xs text-brass">
+        ФЗ № 152-ФЗ · Редакция от {SITE_CONFIG.legal.policyUpdated}
+      </p>
+      <h2
+        id="privacy-dialog-title"
+        class="mt-1.5 font-display text-2xl font-normal text-paper-text"
+      >
+        Политика конфиденциальности и обработки персональных данных
+      </h2>
+    </div>
+    <button
+      type="button"
+      data-close-privacy
+      aria-label="Закрыть политику конфиденциальности"
+      class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-paper-text/22 text-paper-muted transition-[border-color,color] duration-200 hover:border-brass hover:text-paper-text"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M3 3l10 10M13 3L3 13" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="max-h-[calc(100dvh-160px)] space-y-5 overflow-y-auto p-5 text-sm leading-[1.65] text-paper-muted overscroll-contain sm:p-6">
+    <section>
+      <h3 class="font-sans text-sm font-medium text-paper-text">1. Оператор персональных данных</h3>
+      <p class="mt-2">
+        Оператором данных выступает {SITE_CONFIG.legal.entityName} (ИНН {SITE_CONFIG.legal.inn}, ОГРН {SITE_CONFIG.legal.ogrn}, адрес: {SITE_CONFIG.legal.legalAddress}). Контакт для обращений субъектов персональных данных:{' '}
+        <a href={`mailto:${SITE_CONFIG.legal.privacyEmail}`} class="font-mono-tech text-brass underline underline-offset-4">
+          {SITE_CONFIG.legal.privacyEmail}
+        </a>.
+      </p>
+    </section>
+
+    <section>
+      <h3 class="font-sans text-sm font-medium text-paper-text">2. Состав обрабатываемых данных</h3>
+      <p class="mt-2">
+        Через форму заявки на светотехнический аудит обрабатываются только данные, переданные пользователем добровольно: имя и роль в проекте, выбранный канал связи и контакт (ник Telegram, телефон или email), параметры объекта из калькулятора сметы и комментарий к проекту.
+      </p>
+    </section>
+
+    <section>
+      <h3 class="font-sans text-sm font-medium text-paper-text">3. Цели и сроки обработки</h3>
+      <p class="mt-2">
+        Данные используются строго для подготовки предварительного расчёта стоимости, организации аудита объекта и обратной связи по запросу. Персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ, и хранятся до достижения цели обработки или отзыва согласия.
+      </p>
+    </section>
+
+    <section>
+      <h3 class="font-sans text-sm font-medium text-paper-text">4. Файлы cookie и веб-аналитика</h3>
+      <p class="mt-2">
+        Технические cookie обеспечивают работу интерфейса и сохранение выбора пользователя. Аналитические счётчики (Яндекс.Метрика при подключении в <code class="font-mono-tech text-xs text-paper-text">site-config.json</code>) активируются только после явного согласия в нижнем уведомлении.
+      </p>
+    </section>
+
+    <section>
+      <h3 class="font-sans text-sm font-medium text-paper-text">5. Права субъекта данных и отзыв согласия</h3>
+      <p class="mt-2">
+        Вы вправе в любой момент запросить уточнение, блокирование или удаление ваших персональных данных, направив письмо на{' '}
+        <a href={`mailto:${SITE_CONFIG.legal.privacyEmail}`} class="font-mono-tech text-brass underline underline-offset-4">
+          {SITE_CONFIG.legal.privacyEmail}
+        </a>{' '}
+        с пометкой «Отзыв согласия 152-ФЗ».
+      </p>
+    </section>
+
+    <div class="border-t border-paper-text/14 pt-4">
+      <button
+        type="button"
+        data-close-privacy
+        class="cta-alabaster inline-flex min-h-[44px] cursor-pointer items-center px-5 text-sm font-medium"
+      >
+        Понятно, закрыть
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Bottom-Left Non-Intrusive Cookie Notice (never overlaps right-side CTAs) -->
+<aside
+  id="cookie-banner"
+  hidden
+  role="region"
+  aria-label="Уведомление об использовании файлов cookie"
+  class="fixed bottom-3 left-3 z-40 w-[calc(100vw-1.5rem)] max-w-[310px] border border-paper-text/22 bg-graphite/95 px-3.5 py-3 text-xs text-paper-muted shadow-lg backdrop-blur-md"
+>
+  <p class="leading-relaxed text-paper-text/90">
+    Мы используем технические cookie для работы сайта и аналитику посещений согласно{' '}
+    <button
+      type="button"
+      data-open-privacy
+      class="cursor-pointer text-brass underline decoration-brass/55 underline-offset-3 hover:text-paper-text"
+    >
+      152-ФЗ
+    </button>.
+  </p>
+  <div class="mt-3 flex items-center gap-2">
+    <button
+      type="button"
+      id="cookie-accept-all"
+      class="cta-alabaster min-h-[38px] flex-1 cursor-pointer px-3 text-xs font-medium"
+    >
+      Принять
+    </button>
+    <button
+      type="button"
+      id="cookie-essential-only"
+      class="min-h-[38px] cursor-pointer border border-paper-text/22 px-3 text-xs text-paper-muted transition-[border-color,color] duration-200 hover:border-paper-text/50 hover:text-paper-text"
+    >
+      Только технические
+    </button>
+  </div>
+</aside>
+
+<script>
+  const privacyDialog = document.getElementById('privacy-policy-dialog') as HTMLDialogElement | null;
+  let lastPrivacyTrigger: HTMLElement | null = null;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open-privacy]').forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!privacyDialog) return;
+      lastPrivacyTrigger = btn;
+      privacyDialog.showModal();
+    });
+  });
+
+  privacyDialog?.querySelectorAll('[data-close-privacy]').forEach((btn) => {
+    btn.addEventListener('click', () => privacyDialog.close());
+  });
+
+  privacyDialog?.addEventListener('click', (event) => {
+    if (event.target === privacyDialog) privacyDialog.close();
+  });
+
+  privacyDialog?.addEventListener('close', () => {
+    lastPrivacyTrigger?.focus();
+  });
+
+  // Bottom-left Cookie Banner State
+  const cookieBanner = document.getElementById('cookie-banner');
+  const acceptAllBtn = document.getElementById('cookie-accept-all');
+  const essentialBtn = document.getElementById('cookie-essential-only');
+
+  try {
+    const saved = localStorage.getItem('lumen_cookie_consent');
+    if (!saved && cookieBanner) {
+      cookieBanner.hidden = false;
+    }
+  } catch {
+    if (cookieBanner) cookieBanner.hidden = false;
+  }
+
+  const saveConsent = (level: 'all' | 'essential') => {
+    try {
+      localStorage.setItem('lumen_cookie_consent', level);
+    } catch {
+      // ignore storage errors
+    }
+    if (cookieBanner) cookieBanner.hidden = true;
+    if (level === 'all') {
+      window.dispatchEvent(new CustomEvent('lumen:cookie-accepted'));
+    }
+  };
+
+  acceptAllBtn?.addEventListener('click', () => saveConsent('all'));
+  essentialBtn?.addEventListener('click', () => saveConsent('essential'));
+</script>

@@ -1,10 +1,12 @@
 ---
+import { SITE_CONFIG } from '../data/siteConfig';
+
 const channels = [
   {
     key: 'telegram',
     label: 'Telegram',
     inputLabel: 'Ник или номер в Telegram',
-    placeholder: '@username или +7 999 000-00-00',
+    placeholder: '@username или +7 999 000-00-00…',
     inputType: 'text',
     inputMode: 'text',
   },
@@ -12,7 +14,7 @@ const channels = [
     key: 'phone',
     label: 'Телефон',
     inputLabel: 'Номер телефона',
-    placeholder: '+7 (999) 000-00-00',
+    placeholder: '+7 (999) 000-00-00…',
     inputType: 'tel',
     inputMode: 'tel',
   },
@@ -20,7 +22,7 @@ const channels = [
     key: 'email',
     label: 'Email',
     inputLabel: 'Рабочая почта',
-    placeholder: 'architect@studio.ru',
+    placeholder: 'architect@studio.ru…',
     inputType: 'email',
     inputMode: 'email',
   },
@@ -30,28 +32,28 @@ const channels = [
 <section
   id="audit"
   aria-labelledby="audit-heading"
-  class="scroll-mt-20 border-t border-paper-text/12 bg-graphite py-20 text-paper-text sm:py-28"
+  class="scroll-mt-18 border-t border-paper-text/12 bg-graphite py-18 text-paper-text sm:py-24"
 >
   <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-      <!-- Left Engineering Offer & Bureau Contacts -->
-      <div class="flex flex-col justify-between gap-10 lg:col-span-5">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      <!-- Left Engineering Offer & Direct Messenger Channels -->
+      <div class="flex flex-col justify-between gap-9 lg:col-span-5">
         <div>
           <h2
             id="audit-heading"
-            class="font-display text-[clamp(2rem,3.6vw,3.35rem)] leading-[1.08] font-normal tracking-[-0.02em] text-paper-text"
+            class="font-display text-[clamp(1.95rem,3.4vw,3.15rem)] leading-[1.08] font-normal tracking-[-0.02em] text-paper-text"
           >
             Светотехнический аудит объекта
           </h2>
-          <p class="mt-6 max-w-[44ch] text-base leading-[1.65] text-paper-muted">
-            Ведущий светодизайнер разберёт ваши чертежи или проведёт выездной осмотр площадки. Покажем риски бликов, ошибки в размещении закладных и точки оптимизации бюджета до закрытия потолков.
+          <p class="mt-5 max-w-[44ch] text-base leading-[1.65] text-paper-muted">
+            Ведущий светодизайнер разберёт ваши планировки или проведёт выездной осмотр площадки. Покажем риски бликов, ошибки в закладных и точки оптимизации бюджета до закрытия потолков.
           </p>
 
-          <dl class="mt-9 space-y-4 border-t border-paper-text/14 pt-6 text-sm">
+          <dl class="mt-8 space-y-4 border-t border-paper-text/14 pt-6 text-sm">
             <div class="grid grid-cols-1 gap-1 sm:grid-cols-3">
               <dt class="text-paper-muted">Формат</dt>
               <dd class="sm:col-span-2 text-paper-text">
-                Разбор планировок онлайн или выезд инженера по Москве и Санкт-Петербургу
+                Разбор чертежей онлайн или выезд инженера по Москве и Санкт-Петербургу
               </dd>
             </div>
             <div class="grid grid-cols-1 gap-1 border-t border-paper-text/10 pt-4 sm:grid-cols-3">
@@ -61,29 +63,76 @@ const channels = [
               </dd>
             </div>
           </dl>
+
+          <!-- Direct Telegram & WhatsApp Channels -->
+          <div class="mt-7 border-t border-paper-text/14 pt-6">
+            <p class="text-xs text-paper-muted">Написать инженеру напрямую</p>
+            <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <a
+                href={SITE_CONFIG.contacts.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cfg-telegram
+                class="flex min-h-[46px] items-center justify-between border border-paper-text/22 bg-graphite-elevated px-4 text-sm font-medium text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass"
+              >
+                <span class="flex items-center gap-2.5">
+                  <svg class="h-4 w-4 shrink-0 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M21.5 3.5L2.5 10.8l6.8 2.4 2.5 6.8 3.6-4.2 5.4 3.6 0.7-15.9z" />
+                  </svg>
+                  <span translate="no">Telegram</span>
+                </span>
+                <span translate="no" class="font-mono-tech text-xs text-paper-muted">{SITE_CONFIG.contacts.telegramHandle}</span>
+              </a>
+
+              <a
+                href={SITE_CONFIG.contacts.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cfg-whatsapp
+                class="flex min-h-[46px] items-center justify-between border border-paper-text/22 bg-graphite-elevated px-4 text-sm font-medium text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass"
+              >
+                <span class="flex items-center gap-2.5">
+                  <svg class="h-4 w-4 shrink-0 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.8-1.2A9 9 0 1 0 12 3z" />
+                    <path d="M9.5 9.5c.3 1.8 2.2 3.7 4 4l1.3-.9 1.7.8-.4 1.6c-.9.3-2.6.1-4.5-1.4-1.8-1.4-2.8-3.1-2.6-4.3l1.5-.8z" />
+                  </svg>
+                  <span translate="no">WhatsApp</span>
+                </span>
+                <span class="font-mono-tech text-xs text-paper-muted">Чат бюро</span>
+              </a>
+            </div>
+          </div>
         </div>
 
         <address class="not-italic border-t border-paper-text/14 pt-6 text-sm">
           <p class="text-xs text-paper-muted">Шоурум и световая лаборатория</p>
-          <p class="mt-2 text-base text-paper-text">Москва, ул. Малая Бронная, 24, стр. 1</p>
-          <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono-tech text-sm">
-            <a href="tel:+74951428840" class="text-paper-text transition-[color] duration-200 hover:text-brass">
-              +7 (495) 142-88-40
+          <p class="mt-2 text-base text-paper-text" data-cfg-address>{SITE_CONFIG.contacts.address}</p>
+          <div class="mt-3.5 flex flex-wrap gap-x-6 gap-y-2 font-mono-tech text-sm">
+            <a
+              href={SITE_CONFIG.contacts.phoneHref}
+              data-cfg-phone
+              class="text-paper-text transition-[color] duration-200 hover:text-brass"
+            >
+              {SITE_CONFIG.contacts.phoneDisplay}
             </a>
-            <a href="mailto:bureau@lumen-co.ru" class="text-brass transition-[color] duration-200 hover:text-brass-hover">
-              bureau@lumen-co.ru
+            <a
+              href={`mailto:${SITE_CONFIG.contacts.email}`}
+              data-cfg-email
+              class="text-brass transition-[color] duration-200 hover:text-paper-text"
+            >
+              {SITE_CONFIG.contacts.email}
             </a>
           </div>
         </address>
       </div>
 
-      <!-- Right Interactive Audit Form -->
-      <div class="border border-paper-text/14 bg-graphite-elevated p-6 sm:p-8 lg:col-span-7 lg:p-10">
-        <!-- Attached Calculator Summary Banner (shown dynamically when sent from calculator) -->
+      <!-- Right Interactive Audit Form (All inputs strictly >= 16px to prevent iOS Safari auto-zoom) -->
+      <div class="border border-paper-text/15 bg-graphite-elevated p-6 sm:p-8 lg:col-span-7 lg:p-10">
+        <!-- Attached Calculator Summary Banner -->
         <div
           id="attached-estimate-banner"
           hidden
-          class="mb-6 border border-brass/50 bg-brass/10 p-4"
+          class="mb-6 border border-brass/55 bg-graphite p-4"
         >
           <div class="flex items-start justify-between gap-4">
             <div>
@@ -93,16 +142,16 @@ const channels = [
             <button
               type="button"
               id="detach-estimate-btn"
-              class="min-h-[36px] shrink-0 cursor-pointer border border-paper-text/20 px-2.5 text-xs text-paper-muted transition-[border-color,color] duration-200 hover:border-paper-text/50 hover:text-paper-text"
+              class="min-h-[38px] shrink-0 cursor-pointer border border-paper-text/22 px-3 text-xs text-paper-muted transition-[border-color,color] duration-200 hover:border-paper-text/55 hover:text-paper-text"
             >
               Убрать
             </button>
           </div>
         </div>
 
-        <form id="audit-form" novalidate class="space-y-6">
+        <form id="audit-form" method="post" novalidate class="space-y-5">
           <!-- Honeypot anti-spam field -->
-          <div class="sr-only" aria-hidden="true">
+          <div class="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
             <label for="audit-company-url">Не заполняйте это поле</label>
             <input id="audit-company-url" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
@@ -110,7 +159,7 @@ const channels = [
           <input type="hidden" id="audit-estimate-hidden" name="estimate" value="" />
           <input type="hidden" id="audit-channel-hidden" name="channel" value="telegram" />
 
-          <!-- Name field -->
+          <!-- Name field (text-base = 16px) -->
           <div>
             <label for="audit-name" class="block text-sm font-medium text-paper-text">
               Ваше имя и роль в проекте
@@ -121,9 +170,9 @@ const channels = [
               type="text"
               required
               autocomplete="name"
-              placeholder="Например, Алексей Смирнов, архитектор / собственник"
+              placeholder="Алексей Смирнов, архитектор / собственник…"
               aria-describedby="audit-name-error"
-              class="mt-2 block min-h-[48px] w-full border border-paper-text/20 bg-graphite px-4 text-base text-paper-text placeholder:text-paper-muted/60 transition-[border-color] duration-200 focus:border-brass focus:outline-none"
+              class="mt-2 block min-h-[48px] w-full border border-paper-text/22 bg-graphite px-4 text-base text-paper-text placeholder:text-paper-muted/60 transition-[border-color] duration-200 focus:border-brass focus:outline-none"
             />
             <p id="audit-name-error" role="alert" class="mt-1.5 hidden text-xs text-[#E58A73]"></p>
           </div>
@@ -151,7 +200,7 @@ const channels = [
                   class:list={[
                     'min-h-[44px] cursor-pointer px-2 text-sm font-medium transition-[background-color,color] duration-200',
                     idx === 0
-                      ? 'bg-brass text-ink'
+                      ? 'bg-alabaster text-ink'
                       : 'text-paper-muted hover:text-paper-text',
                   ]}
                 >
@@ -161,7 +210,7 @@ const channels = [
             </div>
           </fieldset>
 
-          <!-- Dynamic Contact Input -->
+          <!-- Dynamic Contact Input (STRICTLY text-base = 16px to prevent iOS Safari zoom!) -->
           <div>
             <label
               id="audit-contact-label"
@@ -175,15 +224,17 @@ const channels = [
               name="contact"
               type="text"
               inputmode="text"
+              spellcheck="false"
+              autocomplete="off"
               required
-              placeholder="@username или +7 999 000-00-00"
+              placeholder="@username или +7 999 000-00-00…"
               aria-describedby="audit-contact-error"
-              class="mt-2 block min-h-[48px] w-full border border-paper-text/20 bg-graphite px-4 font-mono-tech text-sm text-paper-text placeholder:font-sans placeholder:text-base placeholder:text-paper-muted/60 transition-[border-color] duration-200 focus:border-brass focus:outline-none"
+              class="mt-2 block min-h-[48px] w-full border border-paper-text/22 bg-graphite px-4 font-mono-tech text-base text-paper-text placeholder:font-sans placeholder:text-base placeholder:text-paper-muted/60 transition-[border-color] duration-200 focus:border-brass focus:outline-none"
             />
             <p id="audit-contact-error" role="alert" class="mt-1.5 hidden text-xs text-[#E58A73]"></p>
           </div>
 
-          <!-- Object Description -->
+          <!-- Object Description (text-base = 16px) -->
           <div>
             <label for="audit-brief" class="block text-sm font-medium text-paper-text">
               Кратко об объекте и стадии работ
@@ -192,53 +243,63 @@ const channels = [
               id="audit-brief"
               name="brief"
               rows="3"
-              placeholder="Укажите тип помещения, примерную площадь, высоту потолков и текущую стадию стройки или дизайн-проекта"
-              class="mt-2 block w-full resize-y border border-paper-text/20 bg-graphite px-4 py-3 text-base leading-relaxed text-paper-text placeholder:text-paper-muted/60 transition-[border-color] duration-200 focus:border-brass focus:outline-none"
+              placeholder="Укажите тип помещения, площадь, высоту потолков и текущую стадию стройки или дизайн-проекта…"
+              class="mt-2 block w-full resize-y border border-paper-text/22 bg-graphite px-4 py-3 text-base leading-relaxed text-paper-text placeholder:text-paper-muted/60 transition-[border-color] duration-200 focus:border-brass focus:outline-none"
             ></textarea>
           </div>
 
-          <!-- Consent Checkbox -->
+          <!-- 152-FZ Consent Checkbox with Clickable Policy Modal Trigger -->
           <div>
-            <label class="flex cursor-pointer items-start gap-3">
+            <div class="flex items-start gap-3">
               <input
                 id="audit-consent"
                 name="consent"
                 type="checkbox"
                 required
                 aria-describedby="audit-consent-error"
-                class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[#D4A359]"
+                class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[#F4F1EA]"
               />
-              <span class="text-xs leading-relaxed text-paper-muted">
-                Согласен на обработку контактных данных для подготовки ответа по проекту и проведения светотехнического аудита.
-              </span>
-            </label>
+              <label for="audit-consent" class="cursor-pointer text-xs leading-relaxed text-paper-muted">
+                Согласен на обработку персональных данных в соответствии с{' '}
+                <button
+                  type="button"
+                  data-open-privacy
+                  class="cursor-pointer text-paper-text underline decoration-brass/65 underline-offset-4 transition-[color] duration-200 hover:text-brass"
+                >
+                  Политикой конфиденциальности (152-ФЗ)
+                </button>{' '}
+                для подготовки ответа по объекту.
+              </label>
+            </div>
             <p id="audit-consent-error" role="alert" class="mt-1.5 hidden text-xs text-[#E58A73]"></p>
           </div>
+
+          <p id="audit-network-error" role="alert" class="hidden border border-[#E58A73]/50 bg-[#E58A73]/10 p-3 text-xs leading-relaxed text-[#F5B4A3]"></p>
 
           <button
             type="submit"
             id="audit-submit-btn"
-            class="flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-3 bg-brass px-6 text-sm font-medium text-ink transition-[background-color,transform] duration-200 hover:bg-brass-hover active:translate-y-px disabled:cursor-wait disabled:opacity-70"
+            class="cta-alabaster flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-3 px-6 text-sm font-medium disabled:cursor-wait disabled:opacity-70"
           >
             <span id="audit-submit-label">Отправить заявку на аудит</span>
           </button>
         </form>
 
         <!-- Success Confirmation State -->
-        <div id="audit-success" hidden class="space-y-6 py-4" tabindex="-1">
+        <div id="audit-success" hidden class="space-y-6 py-4" tabindex="-1" aria-live="polite">
           <div class="flex items-center gap-3 text-brass">
             <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" />
               <path d="M8 12.5l2.8 2.8L16.5 9" />
             </svg>
-            <span class="font-mono-tech text-xs">ЗАЯВКА ЗАРЕГИСТРИРОВАНА</span>
+            <span id="success-mode-tag" class="font-mono-tech text-xs">ЗАЯВКА ЗАРЕГИСТРИРОВАНА</span>
           </div>
 
           <div>
             <h3 class="font-display text-3xl font-normal text-paper-text">
               Запрос принят в инженерный отдел
             </h3>
-            <p class="mt-3 text-base leading-relaxed text-paper-muted">
+            <p id="success-description" class="mt-3 text-base leading-relaxed text-paper-muted">
               Ведущий светодизайнер ознакомится с вводными и свяжется с вами в течение двух рабочих часов.
             </p>
           </div>
@@ -261,7 +322,7 @@ const channels = [
           <button
             type="button"
             id="audit-reset-btn"
-            class="inline-flex min-h-[46px] cursor-pointer items-center border border-paper-text/24 px-5 text-sm font-medium text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass"
+            class="inline-flex min-h-[46px] cursor-pointer items-center border border-paper-text/26 px-5 text-sm font-medium text-paper-text transition-[border-color,color] duration-200 hover:border-brass hover:text-brass"
           >
             Отправить ещё один запрос
           </button>
@@ -281,6 +342,14 @@ const channels = [
     groupsText: string;
   }
 
+  interface RuntimeConfig {
+    integrations?: {
+      webhookUrl?: string;
+      telegramProxyUrl?: string;
+      goals?: { auditLeadSent?: string };
+    };
+  }
+
   const form = document.getElementById('audit-form') as HTMLFormElement | null;
   const successBox = document.getElementById('audit-success');
   const resetBtn = document.getElementById('audit-reset-btn');
@@ -297,6 +366,7 @@ const channels = [
   const nameError = document.getElementById('audit-name-error');
   const contactError = document.getElementById('audit-contact-error');
   const consentError = document.getElementById('audit-consent-error');
+  const networkError = document.getElementById('audit-network-error');
 
   const submitBtn = document.getElementById('audit-submit-btn') as HTMLButtonElement | null;
   const submitLabel = document.getElementById('audit-submit-label');
@@ -305,6 +375,8 @@ const channels = [
   const estimateText = document.getElementById('attached-estimate-text');
   const detachEstimateBtn = document.getElementById('detach-estimate-btn');
 
+  const successModeTag = document.getElementById('success-mode-tag');
+  const successDescription = document.getElementById('success-description');
   const successName = document.getElementById('success-name');
   const successContact = document.getElementById('success-contact');
   const successEstimateRow = document.getElementById('success-estimate-row');
@@ -318,13 +390,13 @@ const channels = [
     if (message) {
       input.setAttribute('aria-invalid', 'true');
       input.classList.add('border-[#E58A73]');
-      input.classList.remove('border-paper-text/20');
+      input.classList.remove('border-paper-text/22');
       errorEl.textContent = message;
       errorEl.classList.remove('hidden');
     } else {
       input.removeAttribute('aria-invalid');
       input.classList.remove('border-[#E58A73]');
-      input.classList.add('border-paper-text/20');
+      input.classList.add('border-paper-text/22');
       errorEl.textContent = '';
       errorEl.classList.add('hidden');
     }
@@ -340,10 +412,10 @@ const channels = [
       const selected = item === btn;
       item.setAttribute('aria-checked', String(selected));
       if (selected) {
-        item.classList.add('bg-brass', 'text-ink');
+        item.classList.add('bg-alabaster', 'text-ink');
         item.classList.remove('text-paper-muted', 'hover:text-paper-text');
       } else {
-        item.classList.remove('bg-brass', 'text-ink');
+        item.classList.remove('bg-alabaster', 'text-ink');
         item.classList.add('text-paper-muted', 'hover:text-paper-text');
       }
     });
@@ -368,38 +440,30 @@ const channels = [
     if (!trimmed) {
       return 'Укажите контакт, по которому с вами удобно связаться.';
     }
-
     if (activeChannel === 'email') {
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
-      return emailOk ? '' : 'Проверьте формат адреса электронной почты (например, name@studio.ru).';
+      return emailOk ? '' : 'Проверьте формат почты (например, architect@studio.ru).';
     }
-
     if (activeChannel === 'phone') {
       const digits = trimmed.replace(/\D/g, '');
       return digits.length >= 10 && digits.length <= 15
         ? ''
-        : 'Введите корректный номер телефона (не менее 10 цифр).';
+        : 'Введите корректный номер телефона (от 10 цифр).';
     }
-
-    // Telegram: either @username (3+ chars) or phone digits
     const digits = trimmed.replace(/\D/g, '');
     const handleOk = /^@?[a-zA-Z0-9_]{3,32}$/.test(trimmed);
     const phoneOk = digits.length >= 10 && digits.length <= 15;
     return handleOk || phoneOk
       ? ''
-      : 'Укажите ник @username (от 3 символов) или номер телефона, привязанный к Telegram.';
+      : 'Укажите ник @username (от 3 символов) или номер телефона в Telegram.';
   };
 
   nameInput?.addEventListener('input', () => {
-    if (nameInput.value.trim().length >= 2) {
-      setFieldError(nameInput, nameError, '');
-    }
+    if (nameInput.value.trim().length >= 2) setFieldError(nameInput, nameError, '');
   });
 
   contactInput?.addEventListener('input', () => {
-    if (!validateContact(contactInput.value)) {
-      setFieldError(contactInput, contactError, '');
-    }
+    if (!validateContact(contactInput.value)) setFieldError(contactInput, contactError, '');
   });
 
   consentInput?.addEventListener('change', () => {
@@ -410,12 +474,11 @@ const channels = [
     }
   });
 
-  // Listen for estimate transfer from calculator
   window.addEventListener('lumen:attach-estimate', (event) => {
     const detail = (event as CustomEvent<EstimatePayload>).detail;
     if (!detail) return;
 
-    const formatted = `${detail.typeLabel}, ${detail.area}, автоматизация ${detail.autoLabel} — ориентир ${detail.budgetText} (${detail.weeksText}, ${detail.groupsText})`;
+    const formatted = `${detail.typeLabel}, ${detail.area}, автоматизация ${detail.autoLabel} · ориентир ${detail.budgetText} (${detail.weeksText}, ${detail.groupsText})`;
 
     if (estimateBanner && estimateText && estimateHidden) {
       estimateText.textContent = formatted;
@@ -423,7 +486,6 @@ const channels = [
       estimateBanner.hidden = false;
     }
 
-    // If the user previously submitted and clicked again from calculator, reopen form
     if (form && successBox && !successBox.hidden) {
       successBox.hidden = true;
       form.hidden = false;
@@ -438,12 +500,28 @@ const channels = [
     }
   });
 
-  form?.addEventListener('submit', (event) => {
+  const collectUtm = () => {
+    const params = new URLSearchParams(window.location.search);
+    const utm: Record<string, string> = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => {
+      const v = params.get(k);
+      if (v) utm[k] = v;
+    });
+    return utm;
+  };
+
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (honeypotInput?.value) return;
 
+    if (networkError) {
+      networkError.textContent = '';
+      networkError.classList.add('hidden');
+    }
+
     const nameVal = nameInput?.value.trim() || '';
     const contactVal = contactInput?.value.trim() || '';
+    const briefVal = briefInput?.value.trim() || '';
     const consentChecked = Boolean(consentInput?.checked);
 
     let firstInvalid: HTMLElement | null = null;
@@ -466,7 +544,7 @@ const channels = [
     if (!consentChecked) {
       if (consentError && consentInput) {
         consentInput.setAttribute('aria-invalid', 'true');
-        consentError.textContent = 'Подтвердите согласие на обработку контактных данных.';
+        consentError.textContent = 'Подтвердите согласие на обработку персональных данных по 152-ФЗ.';
         consentError.classList.remove('hidden');
       }
       firstInvalid = firstInvalid || consentInput;
@@ -483,7 +561,7 @@ const channels = [
 
     if (submitBtn && submitLabel) {
       submitBtn.disabled = true;
-      submitLabel.textContent = 'Регистрируем заявку…';
+      submitLabel.textContent = 'Отправляем заявку…';
     }
 
     const channelNames: Record<typeof activeChannel, string> = {
@@ -492,11 +570,69 @@ const channels = [
       email: 'Email',
     };
 
-    window.setTimeout(() => {
+    const attachedVal = estimateHidden?.value.trim() || '';
+    const leadPayload = {
+      source: 'lumen-co',
+      submittedAt: new Date().toISOString(),
+      name: nameVal,
+      channel: activeChannel,
+      contact: contactVal,
+      brief: briefVal,
+      estimate: attachedVal || null,
+      utm: collectUtm(),
+    };
+
+    const runtimeCfg = (window as unknown as { __LUMEN_CONFIG__?: RuntimeConfig }).__LUMEN_CONFIG__;
+    const endpoint =
+      runtimeCfg?.integrations?.webhookUrl?.trim() ||
+      runtimeCfg?.integrations?.telegramProxyUrl?.trim() ||
+      '';
+
+    let dispatchMode: 'live' | 'demo' = 'demo';
+
+    try {
+      if (endpoint) {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(leadPayload),
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        dispatchMode = 'live';
+      } else {
+        // Safe demo fallback: save lead payload locally so portfolio reviewers can inspect real payload flow
+        try {
+          const existing = JSON.parse(localStorage.getItem('lumen_demo_leads') || '[]');
+          existing.push(leadPayload);
+          localStorage.setItem('lumen_demo_leads', JSON.stringify(existing.slice(-20)));
+        } catch {
+          // storage disabled fallback
+        }
+      }
+
+      const goalName = runtimeCfg?.integrations?.goals?.auditLeadSent;
+      const trackFn = (window as unknown as { __LUMEN_GOAL__?: (g: string, p?: object) => void }).__LUMEN_GOAL__;
+      if (goalName && typeof trackFn === 'function') {
+        trackFn(goalName, { channel: activeChannel, hasEstimate: Boolean(attachedVal), mode: dispatchMode });
+      }
+
+      if (successModeTag) {
+        successModeTag.textContent =
+          dispatchMode === 'live'
+            ? 'ЗАЯВКА ОТПРАВЛЕНА В CRM / TELEGRAM'
+            : 'ЗАЯВКА ЗАРЕГИСТРИРОВАНА (ДЕМО-РЕЖИМ · SITE-CONFIG.JSON)';
+      }
+      if (successDescription) {
+        successDescription.textContent =
+          dispatchMode === 'live'
+            ? 'Запрос доставлен в инженерный отдел. Ведущий светодизайнер свяжется с вами в течение двух рабочих часов.'
+            : 'Форма прошла валидацию и сохранила заявку в локальном журнале браузера. Для боевой доставки укажите webhookUrl или telegramProxyUrl в public/site-config.json.';
+      }
       if (successName) successName.textContent = nameVal;
       if (successContact) successContact.textContent = `${channelNames[activeChannel]} · ${contactVal}`;
 
-      const attachedVal = estimateHidden?.value.trim() || '';
       if (successEstimateRow && successEstimate) {
         if (attachedVal) {
           successEstimate.textContent = attachedVal;
@@ -511,12 +647,18 @@ const channels = [
         successBox.hidden = false;
         successBox.focus();
       }
-
+    } catch {
+      if (networkError) {
+        networkError.textContent =
+          'Не удалось соединиться с сервером приёма заявок. Повторите попытку или напишите инженеру напрямую в Telegram / WhatsApp слева.';
+        networkError.classList.remove('hidden');
+      }
+    } finally {
       if (submitBtn && submitLabel) {
         submitBtn.disabled = false;
         submitLabel.textContent = 'Отправить заявку на аудит';
       }
-    }, 380);
+    }
   });
 
   resetBtn?.addEventListener('click', () => {
@@ -527,9 +669,7 @@ const channels = [
       estimateHidden.value = '';
       estimateText.textContent = '';
     }
-    if (channelButtons[0]) {
-      setChannel(channelButtons[0]);
-    }
+    if (channelButtons[0]) setChannel(channelButtons[0]);
     successBox.hidden = true;
     form.hidden = false;
     nameInput?.focus();

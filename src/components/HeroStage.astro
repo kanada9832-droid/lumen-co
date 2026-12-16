@@ -1,102 +1,104 @@
 ---
-import {
-  HERO_IMAGE,
-  HERO_LIGHTING_MODES,
-  unsplashSrcSet,
-  unsplashUrl,
-} from '../data/lightingData';
+import { Image } from 'astro:assets';
+import { HERO_LIGHTING_MODES } from '../data/lightingData';
 
 const defaultMode = HERO_LIGHTING_MODES[0];
-const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section
   id="top"
   data-hero-root
   data-scene={defaultMode.id}
-  class="hero-lighting-root relative overflow-hidden bg-graphite pt-26 pb-16 sm:pt-30 sm:pb-24 lg:pt-32"
+  class="hero-lighting-root relative overflow-hidden bg-graphite pt-20 pb-10 sm:pt-22 sm:pb-12 lg:pt-20 lg:pb-10"
 >
   <div class="hero-backdrop-wash pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-    <!-- Top Editorial Thesis (Full-width Swiss composition, no 50/50 template split) -->
-    <div class="grid grid-cols-1 gap-6 pb-8 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-10">
+    <!-- Compact Editorial Thesis: fits 2-line H1 + CTA + Evening Stage + Full Console inside 1440x900 -->
+    <div class="grid grid-cols-1 gap-4 pb-5 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-5">
       <div class="lg:col-span-8">
-        <h1 class="font-display text-[clamp(2.35rem,5.4vw,5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-paper-text">
-          Свет, который строит объём и тишину в архитектуре
+        <h1 class="font-display text-[clamp(2rem,3.45vw,3.15rem)] leading-[1.06] font-normal tracking-[-0.025em] text-paper-text">
+          Архитектурный свет, который формирует геометрию пространства
         </h1>
       </div>
 
-      <div class="flex flex-col items-start gap-5 lg:col-span-4 lg:pb-1">
-        <p class="max-w-[38ch] text-base leading-[1.6] text-paper-muted">
-          Проектируем архитектурное освещение для ресторанов, частных резиденций и бутик-отелей: от расчёта в DIALux evo до ночной юстировки оптики.
+      <div class="flex flex-col items-start gap-3.5 lg:col-span-4 lg:items-end lg:text-right">
+        <p class="max-w-[40ch] text-sm leading-[1.55] text-paper-muted">
+          Расчёт в <span translate="no">DIALux evo</span>, автоматика <span translate="no">DALI-2</span> и <span translate="no">KNX</span>, оптика <span translate="no">CRI&nbsp;98</span> и ночная юстировка для ресторанов, вилл и бутик-отелей.
         </p>
         <a
           href="#calculator"
-          class="inline-flex min-h-[46px] items-center gap-3 bg-brass px-6 text-sm font-medium text-ink transition-[background-color,transform] duration-200 hover:bg-brass-hover active:translate-y-px"
+          class="cta-alabaster inline-flex min-h-[44px] items-center gap-2.5 px-5 text-sm font-medium"
         >
           <span>Рассчитать смету проекта</span>
-          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>
       </div>
     </div>
 
-    <!-- Interactive Architectural Stage + Lighting Console -->
-    <div class="border border-paper-text/14 bg-graphite-elevated">
-      <!-- Visual Optical Viewport -->
-      <div class="relative aspect-[4/3] w-full overflow-hidden bg-graphite sm:aspect-[16/9] lg:aspect-[21/10]">
-        <img
-          src={unsplashUrl(HERO_IMAGE.id, 1600)}
-          srcset={unsplashSrcSet(HERO_IMAGE.id)}
-          sizes="(max-width: 640px) 100vw, (max-width: 1360px) 94vw, 1280px"
-          alt={HERO_IMAGE.alt}
-          width="1600"
-          height="900"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          data-fallback={`${basePath}${HERO_IMAGE.fallback}`}
-          class="hero-stage-photo h-full w-full object-cover object-center"
-        />
+    <!-- Interactive Evening Architectural Stage + Full Lighting Console -->
+    <div class="border border-paper-text/15 bg-graphite-elevated">
+      <!-- Real Multi-State Evening Photography Stage (~435px tall on 1440x900) -->
+      <div class="relative aspect-[16/10] w-full overflow-hidden bg-graphite sm:aspect-[16/9] lg:aspect-auto lg:h-[430px] xl:h-[445px]">
+        {HERO_LIGHTING_MODES.map((mode, idx) => (
+          <div
+            class="hero-scene-layer absolute inset-0"
+            data-layer={mode.id}
+            aria-hidden={idx === 0 ? 'false' : 'true'}
+          >
+            <Image
+              src={mode.image}
+              alt={mode.imageAlt}
+              format="webp"
+              widths={[720, 1120, 1344]}
+              sizes="(max-width: 640px) 100vw, (max-width: 1360px) 94vw, 1280px"
+              quality={85}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              fetchpriority={idx === 0 ? 'high' : 'auto'}
+              decoding="async"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
+        ))}
 
-        <!-- Multi-layer physical lighting simulation driven by CSS custom properties -->
-        <div class="hero-layer-cove pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="hero-layer-cool pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="hero-layer-spots pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="hero-layer-drama-cones pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="hero-layer-shadows pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <!-- Subtle bottom edge gradient strictly for optical label legibility -->
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-graphite/75 via-graphite/25 to-transparent"
+          aria-hidden="true"
+        ></div>
 
-        <!-- Subtle optical reticle overlay inside stage bottom-left -->
-        <div class="pointer-events-none absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3 sm:inset-x-6 sm:bottom-5">
-          <div class="bg-graphite/82 px-3.5 py-2.5 backdrop-blur-sm border border-paper-text/14">
-            <p class="font-mono-tech text-xs text-brass" data-hero-active-label>
-              {defaultMode.label}
+        <!-- Precision 1px architectural readout inside stage -->
+        <div class="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-2 sm:inset-x-5 sm:bottom-4">
+          <div class="border border-paper-text/16 bg-graphite/82 px-3 py-2 backdrop-blur-sm">
+            <p class="flex items-center gap-2 font-mono-tech text-xs text-paper-text" data-hero-active-label>
+              <span class="inline-block h-1.5 w-1.5 bg-brass" aria-hidden="true"></span>
+              <span>{defaultMode.label}</span>
             </p>
-            <p class="mt-0.5 font-mono-tech text-xs text-paper-text/85" data-hero-lux>
+            <p class="mt-0.5 font-mono-tech text-xs text-paper-muted" data-hero-lux>
               {defaultMode.luxSummary} · {defaultMode.contrastRatio}
             </p>
           </div>
 
-          <div class="hidden bg-graphite/82 px-3.5 py-2.5 backdrop-blur-sm border border-paper-text/14 sm:block">
+          <div class="hidden border border-paper-text/14 bg-graphite/78 px-3 py-2 backdrop-blur-sm sm:block">
             <p class="font-mono-tech text-xs text-paper-muted">
-              Симуляция оптических слоёв · Сцена 01
+              Реальная фотометрия сцены · 3 состояния света
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Lighting Console Bar ("Световой пульт") -->
-      <div class="grid grid-cols-1 border-t border-paper-text/14 lg:grid-cols-12">
+      <!-- Lighting Console Bar ("Световой пульт сцены") -->
+      <div class="grid grid-cols-1 border-t border-paper-text/15 lg:grid-cols-12">
         <!-- Segmented Mode Selector -->
-        <div class="border-b border-paper-text/14 p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
-          <div class="flex flex-col gap-3">
+        <div class="min-w-0 border-b border-paper-text/14 px-4 py-3.5 sm:px-5 sm:py-4 lg:col-span-7 lg:border-r lg:border-b-0">
+          <div class="flex flex-col gap-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span id="lighting-console-label" class="text-sm font-medium text-paper-text">
+              <span id="lighting-console-label" class="text-xs font-medium text-paper-text sm:text-sm">
                 Световой пульт сцены
               </span>
-              <span class="font-mono-tech text-xs text-paper-muted">
+              <span translate="no" class="font-mono-tech text-xs text-paper-muted">
                 DALI-2 · 3 пресета
               </span>
             </div>
@@ -121,46 +123,68 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
                   data-label={mode.label}
                   data-note={mode.note}
                   class:list={[
-                    'group flex min-h-[48px] cursor-pointer flex-col items-start justify-center border px-3.5 py-2.5 text-left transition-[background-color,border-color,color] duration-200',
+                    'group flex min-h-[46px] min-w-0 cursor-pointer flex-col items-start justify-center border px-3 py-2 text-left transition-[background-color,border-color,color] duration-200',
                     idx === 0
-                      ? 'border-brass bg-brass/14 text-paper-text'
-                      : 'border-paper-text/16 bg-graphite text-paper-muted hover:border-paper-text/36 hover:text-paper-text',
+                      ? 'border-brass bg-graphite-panel text-paper-text'
+                      : 'border-paper-text/15 bg-graphite text-paper-muted hover:border-paper-text/35 hover:text-paper-text',
                   ]}
                 >
-                  <span class="text-sm font-medium leading-snug">{mode.label}</span>
-                  <span class="font-mono-tech mt-0.5 text-xs text-brass">
+                  <span class="flex w-full items-center justify-between gap-2 text-xs font-medium leading-snug sm:text-[13px]">
+                    <span class="truncate">{mode.label}</span>
+                    <span
+                      data-scene-dot
+                      aria-hidden="true"
+                      class:list={[
+                        'h-1.5 w-1.5 shrink-0 transition-[background-color,opacity] duration-200',
+                        idx === 0 ? 'bg-brass opacity-100' : 'bg-paper-muted/40 opacity-50',
+                      ]}
+                    ></span>
+                  </span>
+                  <span class="font-mono-tech mt-0.5 text-[11px] text-paper-muted">
                     {mode.kelvin} · {mode.powerKw}
                   </span>
                 </button>
               ))}
             </div>
 
-            <p class="text-sm leading-[1.55] text-paper-muted" data-hero-note aria-live="polite">
+            <p class="text-xs leading-[1.5] text-paper-muted sm:text-[13px]" data-hero-note aria-live="polite">
               {defaultMode.note}
             </p>
           </div>
         </div>
 
-        <!-- Technical Telemetry Readout -->
+        <!-- Collision-Free Telemetry Strip (min-w-0 + proportional 1fr / 1.35fr / 1fr track) -->
         <dl
-          class="grid grid-cols-1 divide-y divide-paper-text/14 bg-graphite sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-5"
+          class="grid min-w-0 grid-cols-1 divide-y divide-paper-text/14 bg-graphite sm:grid-cols-[1fr_1.35fr_1fr] sm:divide-x sm:divide-y-0 lg:col-span-5"
           aria-live="polite"
         >
-          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5 sm:flex-col sm:justify-between sm:p-5 lg:p-6">
-            <dt class="text-xs text-paper-muted">Температура</dt>
-            <dd class="font-mono-tech whitespace-nowrap text-base font-medium text-paper-text sm:mt-3 sm:text-xl xl:text-2xl" data-hero-kelvin>
+          <div class="flex min-w-0 items-baseline justify-between gap-3 px-4 py-3 sm:flex-col sm:justify-between sm:px-4 sm:py-4">
+            <dt class="truncate text-xs text-paper-muted">Температура</dt>
+            <dd
+              class="font-mono-tech whitespace-nowrap text-base font-medium text-paper-text sm:mt-2 sm:text-lg xl:text-xl"
+              data-hero-kelvin
+            >
               {defaultMode.kelvin}
             </dd>
           </div>
-          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5 sm:flex-col sm:justify-between sm:p-5 lg:p-6">
-            <dt class="text-xs text-paper-muted">Цветопередача</dt>
-            <dd class="font-mono-tech whitespace-nowrap text-base font-medium text-brass sm:mt-3 sm:text-lg xl:text-xl" data-hero-cri>
+
+          <div class="flex min-w-0 items-baseline justify-between gap-3 px-4 py-3 sm:flex-col sm:justify-between sm:px-4 sm:py-4">
+            <dt class="truncate text-xs text-paper-muted">Цветопередача</dt>
+            <dd
+              translate="no"
+              class="font-mono-tech whitespace-nowrap text-sm font-medium text-brass sm:mt-2 sm:text-[15px] xl:text-[17px]"
+              data-hero-cri
+            >
               {defaultMode.cri}
             </dd>
           </div>
-          <div class="flex items-baseline justify-between gap-4 px-4 py-3.5 sm:flex-col sm:justify-between sm:p-5 lg:p-6">
-            <dt class="text-xs text-paper-muted">Нагрузка сцены</dt>
-            <dd class="font-mono-tech whitespace-nowrap text-base font-medium text-paper-text sm:mt-3 sm:text-xl xl:text-2xl" data-hero-power>
+
+          <div class="flex min-w-0 items-baseline justify-between gap-3 px-4 py-3 sm:flex-col sm:justify-between sm:px-4 sm:py-4">
+            <dt class="truncate text-xs text-paper-muted">Нагрузка сцены</dt>
+            <dd
+              class="font-mono-tech whitespace-nowrap text-base font-medium text-paper-text sm:mt-2 sm:text-lg xl:text-xl"
+              data-hero-power
+            >
               {defaultMode.powerKw}
             </dd>
           </div>
@@ -174,16 +198,23 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
   const heroRoot = document.querySelector<HTMLElement>('[data-hero-root]');
   const radioGroup = document.querySelector<HTMLElement>('[data-scene-radiogroup]');
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-scene-btn]'));
+  const sceneLayers = Array.from(document.querySelectorAll<HTMLElement>('[data-layer]'));
 
   const kelvinEl = document.querySelector<HTMLElement>('[data-hero-kelvin]');
   const criEl = document.querySelector<HTMLElement>('[data-hero-cri]');
   const powerEl = document.querySelector<HTMLElement>('[data-hero-power]');
   const luxEl = document.querySelector<HTMLElement>('[data-hero-lux]');
-  const activeLabelEl = document.querySelector<HTMLElement>('[data-hero-active-label]');
+  const activeLabelEl = document.querySelector<HTMLElement>('[data-hero-active-label] span:last-child');
   const noteEl = document.querySelector<HTMLElement>('[data-hero-note]');
 
-  const activeClasses = ['border-brass', 'bg-brass/14', 'text-paper-text'];
-  const inactiveClasses = ['border-paper-text/16', 'bg-graphite', 'text-paper-muted', 'hover:border-paper-text/36', 'hover:text-paper-text'];
+  const activeClasses = ['border-brass', 'bg-graphite-panel', 'text-paper-text'];
+  const inactiveClasses = [
+    'border-paper-text/15',
+    'bg-graphite',
+    'text-paper-muted',
+    'hover:border-paper-text/35',
+    'hover:text-paper-text',
+  ];
 
   const activateMode = (target: HTMLButtonElement, moveFocus = false) => {
     const sceneId = target.dataset.sceneBtn;
@@ -191,17 +222,26 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     heroRoot.dataset.scene = sceneId;
 
+    sceneLayers.forEach((layer) => {
+      layer.setAttribute('aria-hidden', String(layer.dataset.layer !== sceneId));
+    });
+
     buttons.forEach((btn) => {
       const isSelected = btn === target;
       btn.setAttribute('aria-checked', String(isSelected));
       btn.tabIndex = isSelected ? 0 : -1;
+      const dot = btn.querySelector<HTMLElement>('[data-scene-dot]');
 
       if (isSelected) {
         btn.classList.remove(...inactiveClasses);
         btn.classList.add(...activeClasses);
+        dot?.classList.remove('bg-paper-muted/40', 'opacity-50');
+        dot?.classList.add('bg-brass', 'opacity-100');
       } else {
         btn.classList.remove(...activeClasses);
         btn.classList.add(...inactiveClasses);
+        dot?.classList.remove('bg-brass', 'opacity-100');
+        dot?.classList.add('bg-paper-muted/40', 'opacity-50');
       }
     });
 
